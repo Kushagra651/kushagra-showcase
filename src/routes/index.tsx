@@ -331,14 +331,16 @@ function Index() {
                       {a.title}
                     </h3>
                     <p className="mt-3 text-sm text-muted-foreground">{a.excerpt}</p>
+                    <p className="mt-3 text-sm text-body-text">{a.note}</p>
                     <a
-                      href="https://substack.com/@kushagrabhargava"
+                      href={a.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="link-underline mt-8 inline-block self-start text-[13px] font-medium text-foreground transition-colors duration-200 hover:text-primary"
+                      className="link-underline mt-6 inline-block self-start text-[13px] font-medium text-foreground transition-colors duration-200 hover:text-primary"
                     >
                       Read →
                     </a>
+
                   </div>
                 </Reveal>
               ))}

@@ -450,11 +450,20 @@ function Index() {
 
           <div className="mt-12 flex flex-wrap items-center gap-6">
             <a
-              href={`mailto:${EMAIL}`}
+              href={MAILTO}
               className="inline-flex h-[52px] w-full items-center justify-center bg-ink-foreground px-8 text-sm font-medium text-ink transition-colors duration-250 hover:bg-primary hover:text-primary-foreground active:scale-[0.98] sm:w-auto"
             >
               Send a Message →
             </a>
+            <a
+              href={resumeAsset.url}
+              download="Kushagra_Bhargava_ML_Resume.pdf"
+              className="inline-flex h-[52px] w-full items-center justify-center gap-2 border border-ink-border px-8 text-sm font-medium text-ink-foreground transition-colors duration-200 hover:border-ink-foreground active:scale-[0.98] sm:w-auto"
+            >
+              <Download className="size-4" strokeWidth={1.5} />
+              Download Resume
+            </a>
+
             <span className="inline-flex items-center gap-2.5 text-[13px] font-medium text-ink-foreground">
               <AvailabilityDot />
               Available for Internships &amp; PPO

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Copy, Download } from "lucide-react";
-import portrait from "@/assets/portrait.jpg";
+import headshot from "@/assets/headshot.jpg.asset.json";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import { SiteNav } from "@/components/site-nav";
 import { Reveal } from "@/components/reveal";
@@ -247,10 +247,10 @@ function Index() {
 
           <div className="kb-fade" style={{ animationDelay: "300ms" }}>
             <img
-              src={portrait}
-              width={768}
-              height={768}
-              alt="Abstract dark geometric network graphic representing Kushagra Bhargava's machine learning work"
+              src={headshot.url}
+              width={1024}
+              height={1024}
+              alt="Portrait of Kushagra Bhargava, ML and MLOps engineer based in Bengaluru"
               className="aspect-square w-full max-w-[320px] object-cover"
             />
             <div className="mt-6 flex flex-col items-start gap-1">

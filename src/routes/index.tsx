@@ -13,7 +13,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "ML/MLOps engineer in Bengaluru. Churn prediction at 0.91 AUC, retrieval at sub-2ms p99, RAG at 0.81 Precision@5. PyTorch, FastAPI, Airflow, AWS.",
+          "ML/MLOps engineer in Bengaluru. Churn prediction at 0.91 AUC, retrieval at sub-2ms p99, RAG faithfulness at 0.89. PyTorch, FastAPI, Airflow, LangGraph, AWS.",
       },
       { property: "og:title", content: "Kushagra Bhargava — ML & MLOps Engineer" },
       {
@@ -98,7 +98,7 @@ const ARTICLES = [
     date: "MLOps · Dec 2024",
     title: "How I Built a Production RAG System That Actually Works",
     excerpt: "Retrieval quality is an engineering problem, not a prompt problem.",
-    note: "Chunking, metadata filters, and the evaluation loop that took Precision@5 from 0.62 to 0.81.",
+    note: "Section-aware chunking, hybrid BM25 + dense retrieval, and the eval loop that took faithfulness from 0.48 to 0.89.",
     href: "https://substack.com/@kushagrabhargava",
   },
   {
@@ -207,7 +207,7 @@ function Index() {
               className="kb-rise mt-8 text-xl font-medium text-foreground"
               style={{ animationDelay: "300ms" }}
             >
-              I build models that ship.
+              I don't just train models — I ship systems that run at 3am without me.
             </p>
             <p
               className="kb-rise mt-5 max-w-[52ch] text-[17px] text-body-text"
@@ -216,7 +216,7 @@ function Index() {
               End-to-end MLOps — churn prediction at{" "}
               <span className="font-mono text-[15px]">0.91 AUC</span>, retrieval at{" "}
               <span className="font-mono text-[15px]">sub-2ms</span> p99, RAG at{" "}
-              <span className="font-mono text-[15px]">0.81</span> Precision@5. Stack: PyTorch ·
+              <span className="font-mono text-[15px]">0.89</span> faithfulness. Stack: PyTorch ·
               FastAPI · Airflow · AWS.
             </p>
             <div
@@ -385,7 +385,7 @@ function Index() {
               <Reveal>
                 <p className="text-[17px] text-body-text">
                   I&apos;m a final-year Information Science &amp; Engineering student at Dayananda
-                  Sagar College of Engineering, Bengaluru (CGPA: 8.83). I&apos;ve shipped real ML
+                  Sagar College of Engineering, Bengaluru (CGPA: 8.58). I&apos;ve shipped real ML
                   pipelines at Fitin, contributed a Bias LLM Judge to Giskard AI&apos;s production
                   codebase (PR #2440), and co-authored a generalized continuous structure-scoring
                   framework for pgmpy. I&apos;m Oracle Data Science Professional certified, ranked
@@ -401,7 +401,7 @@ function Index() {
                       label: "Education",
                       lines: [
                         "B.E. Information Science & Engineering",
-                        "DSCE Bengaluru · CGPA 8.83 · 2023–2027",
+                        "DSCE Bengaluru · CGPA 8.58 · 2023–2027",
                       ],
                     },
                     {

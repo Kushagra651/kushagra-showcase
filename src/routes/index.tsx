@@ -207,7 +207,7 @@ function Index() {
               className="kb-rise mt-8 text-xl font-medium text-foreground"
               style={{ animationDelay: "300ms" }}
             >
-              I don't just train models — I ship systems that run at 3am without me.
+              I don&apos;t just train models — I ship systems that run at 3am without me.
             </p>
             <p
               className="kb-rise mt-5 max-w-[52ch] text-[17px] text-body-text"

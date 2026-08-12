@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, Download } from "lucide-react";
 import portrait from "@/assets/portrait.jpg";
+import resumeAsset from "@/assets/resume.pdf.asset.json";
 import { SiteNav } from "@/components/site-nav";
 import { Reveal } from "@/components/reveal";
 

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, Download } from "lucide-react";
 import portrait from "@/assets/portrait.jpg";
+import resumeAsset from "@/assets/resume.pdf.asset.json";
 import { SiteNav } from "@/components/site-nav";
 import { Reveal } from "@/components/reveal";
 
@@ -29,8 +30,21 @@ export const Route = createFileRoute("/")({
 
 const EMAIL = "kushagrabhargava93@gmail.com";
 const PHONE = "+91 63506 55535";
+const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent(
+  "ML/MLOps opportunity — let's talk",
+)}&body=${encodeURIComponent("Hi Kushagra,\n\nI came across your portfolio and ")}`;
 
-const PROJECTS = [
+type Project = {
+  category: string;
+  title: string;
+  metric: string;
+  description: string;
+  stack: string[];
+  github: string;
+  demo?: string;
+};
+
+const PROJECTS: Project[] = [
   {
     category: "MLOPS · MONITORING",
     title: "SentinelML: Production ML Monitoring",
@@ -38,6 +52,7 @@ const PROJECTS = [
     description:
       "Automated drift detection using KS-test and chi-squared tests with Airflow-orchestrated retraining. 3-gate MLflow promotion system with zero-downtime model swaps.",
     stack: ["MLflow", "Airflow", "Prometheus", "Grafana", "FastAPI", "Docker"],
+    github: "https://github.com/Kushagra651/SentinelML",
   },
   {
     category: "LLM · RAG · RETRIEVAL",
@@ -46,6 +61,17 @@ const PROJECTS = [
     description:
       "Metadata-filtered RAG pipeline on 768-dim Qdrant embeddings over 50+ enterprise documents. LLM decomposition layer with parallel sub-query execution.",
     stack: ["Qdrant", "Ollama", "FastAPI", "Docker", "LangChain"],
+    github: "https://github.com/Kushagra651/EnterpriseRAG",
+  },
+  {
+    category: "LLM · FINE-TUNING · QLORA",
+    title: "LexRA: Legal Document Fine-Tuning",
+    metric: "52.8% perplexity reduction · 22K+ legal docs · live HuggingFace demo",
+    description:
+      "TinyLlama fine-tuned via QLoRA on 22K+ legal documents with 4-bit quantization. Live demo deployed on HuggingFace Spaces.",
+    stack: ["TinyLlama", "QLoRA", "PEFT", "HuggingFace", "4-bit Quantization"],
+    github: "https://github.com/Kushagra651/LexRA",
+    demo: "https://huggingface.co/spaces/aapnakaamkar/LexRA",
   },
   {
     category: "DEEP LEARNING · RETRIEVAL",
@@ -54,6 +80,7 @@ const PROJECTS = [
     description:
       "Deep retrieval model on MovieLens-1M using contrastive loss and hard-negative sampling. FAISS ANN index for sub-2ms top-K retrieval. Dockerized FastAPI + Streamlit serving stack.",
     stack: ["PyTorch", "FAISS", "FastAPI", "Docker", "Contrastive Learning"],
+    github: "https://github.com/Kushagra651/Two-Tower-Recommendation-System",
   },
   {
     category: "MLOPS · INTERNSHIP",
@@ -62,6 +89,7 @@ const PROJECTS = [
     description:
       "End-to-end ML pipeline with SMOTE balancing, 7-classifier benchmark, 4-tier FastAPI scoring service, and Airflow batch inference. Stakeholder time-to-insight cut from days to 30 seconds.",
     stack: ["XGBoost", "FastAPI", "Airflow", "Streamlit", "PostgreSQL", "Docker"],
+    github: "https://github.com/kushagra651",
   },
 ];
 
@@ -70,18 +98,25 @@ const ARTICLES = [
     date: "MLOps · Dec 2024",
     title: "How I Built a Production RAG System That Actually Works",
     excerpt: "Retrieval quality is an engineering problem, not a prompt problem.",
+    note: "Chunking, metadata filters, and the evaluation loop that took Precision@5 from 0.62 to 0.81.",
+    href: "https://substack.com/@kushagrabhargava",
   },
   {
     date: "ML Monitoring · Nov 2024",
     title: "Drift Detection in the Real World: Beyond the Textbook",
     excerpt: "What KS-tests miss, and how to catch silent model decay in production.",
+    note: "Seven drift types, alert thresholds that don't cry wolf, and when to actually retrain.",
+    href: "https://substack.com/@kushagrabhargava",
   },
   {
     date: "GenAI · Oct 2024",
     title: "Fine-Tuning LLMs on a Budget: QLoRA in Practice",
     excerpt: "A single consumer GPU, one dataset, and the trade-offs that matter.",
+    note: "4-bit quantization, LoRA rank choices, and the 52.8% perplexity drop behind LexRA.",
+    href: "https://substack.com/@kushagrabhargava",
   },
 ];
+
 
 function CopyEmail() {
   const [copied, setCopied] = useState(false);
@@ -149,12 +184,12 @@ function Index() {
 
       <main>
         {/* HERO */}
-        <section className="shell grid gap-16 py-24 lg:grid-cols-[60fr_40fr] lg:py-[120px]">
+        <section className="shell grid gap-16 py-12 lg:grid-cols-[60fr_40fr] lg:py-16">
           <div>
             <p className="kb-rise label-xs text-muted-foreground">
               ML Engineer · MLOps · Bengaluru
             </p>
-            <h1 className="mt-6 text-[56px] leading-[0.92] font-extrabold tracking-[-0.04em] sm:text-[80px] lg:text-[104px]">
+            <h1 className="mt-4 text-[56px] leading-[0.92] font-extrabold tracking-[-0.04em] sm:text-[80px] lg:text-[104px]">
               <span
                 className="kb-rise block"
                 style={{ animationDelay: "80ms" }}
@@ -169,13 +204,13 @@ function Index() {
               </span>
             </h1>
             <p
-              className="kb-rise mt-10 text-xl font-medium text-foreground"
+              className="kb-rise mt-8 text-xl font-medium text-foreground"
               style={{ animationDelay: "300ms" }}
             >
               I build models that ship.
             </p>
             <p
-              className="kb-rise mt-6 max-w-[52ch] text-[17px] text-body-text"
+              className="kb-rise mt-5 max-w-[52ch] text-[17px] text-body-text"
               style={{ animationDelay: "360ms" }}
             >
               End-to-end MLOps — churn prediction at{" "}
@@ -185,7 +220,7 @@ function Index() {
               FastAPI · Airflow · AWS.
             </p>
             <div
-              className="kb-rise mt-10 flex flex-wrap items-center gap-6"
+              className="kb-rise mt-8 flex flex-wrap items-center gap-4"
               style={{ animationDelay: "420ms" }}
             >
               <a
@@ -194,12 +229,21 @@ function Index() {
               >
                 Get in Touch →
               </a>
+              <a
+                href={resumeAsset.url}
+                download="Kushagra_Bhargava_ML_Resume.pdf"
+                className="inline-flex h-12 items-center justify-center gap-2 border border-hairline bg-card px-7 text-sm font-medium text-foreground transition-colors duration-200 hover:border-foreground active:scale-[0.98]"
+              >
+                <Download className="size-4" strokeWidth={1.5} />
+                Download Resume
+              </a>
               <span className="inline-flex items-center gap-2.5 text-[13px] font-medium text-muted-foreground">
                 <AvailabilityDot />
                 Available for Internships &amp; PPO
               </span>
             </div>
           </div>
+
 
           <div className="kb-fade" style={{ animationDelay: "300ms" }}>
             <img
@@ -253,14 +297,27 @@ function Index() {
                         </li>
                       ))}
                     </ul>
-                    <a
-                      href="https://github.com/kushagra651"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="link-underline mt-8 inline-block self-start text-[13px] font-medium text-foreground transition-colors duration-200 hover:text-primary"
-                    >
-                      GitHub →
-                    </a>
+                    <div className="mt-8 flex flex-wrap items-center gap-6">
+                      <a
+                        href={p.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="link-underline inline-block text-[13px] font-medium text-foreground transition-colors duration-200 hover:text-primary"
+                      >
+                        GitHub →
+                      </a>
+                      {p.demo && (
+                        <a
+                          href={p.demo}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="link-underline inline-block text-[13px] font-medium text-primary"
+                        >
+                          Live Demo →
+                        </a>
+                      )}
+                    </div>
+
                   </div>
                 </Reveal>
               ))}
@@ -287,14 +344,16 @@ function Index() {
                       {a.title}
                     </h3>
                     <p className="mt-3 text-sm text-muted-foreground">{a.excerpt}</p>
+                    <p className="mt-3 text-sm text-body-text">{a.note}</p>
                     <a
-                      href="https://substack.com/@kushagrabhargava"
+                      href={a.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="link-underline mt-8 inline-block self-start text-[13px] font-medium text-foreground transition-colors duration-200 hover:text-primary"
+                      className="link-underline mt-6 inline-block self-start text-[13px] font-medium text-foreground transition-colors duration-200 hover:text-primary"
                     >
                       Read →
                     </a>
+
                   </div>
                 </Reveal>
               ))}
@@ -312,6 +371,15 @@ function Index() {
               <p className="mt-16 max-w-[20ch] text-[34px] leading-[1.08] font-bold tracking-[-0.03em] sm:max-w-[24ch] sm:text-[42px] lg:text-[52px]">
                 I build ML systems end-to-end — from raw data to monitored production.
               </p>
+              <a
+                href="https://github.com/Giskard-AI/giskard/pull/2440"
+                target="_blank"
+                rel="noreferrer"
+                className="mt-10 inline-flex items-center gap-2.5 border border-hairline bg-card px-4 py-2.5 text-[13px] font-medium text-foreground transition-colors duration-200 hover:border-foreground"
+              >
+                <AvailabilityDot />
+                Giskard AI · Contributed Bias LLM Judge (PR #2440) →
+              </a>
             </Reveal>
             <div className="mt-16 grid gap-16 lg:grid-cols-[55fr_45fr]">
               <Reveal>
@@ -319,13 +387,13 @@ function Index() {
                   I&apos;m a final-year Information Science &amp; Engineering student at Dayananda
                   Sagar College of Engineering, Bengaluru (CGPA: 8.83). I&apos;ve shipped real ML
                   pipelines at Fitin, contributed a Bias LLM Judge to Giskard AI&apos;s production
-                  codebase (PR #2440 merged), and co-authored a generalized continuous
-                  structure-scoring framework for pgmpy. I&apos;m Oracle Data Science Professional
-                  certified, ranked top 16% on Kaggle Spaceship Titanic, and actively publishing
-                  ML/GenAI writing on Substack. Open to internships, PPO conversations, and
-                  remote-first roles.
+                  codebase (PR #2440), and co-authored a generalized continuous structure-scoring
+                  framework for pgmpy. I&apos;m Oracle Data Science Professional certified, ranked
+                  top 16% on Kaggle Spaceship Titanic, and actively publishing ML/GenAI writing on
+                  Substack. Open to internships, PPO conversations, and remote-first roles.
                 </p>
               </Reveal>
+
               <Reveal delay={80}>
                 <dl className="flex flex-col gap-10">
                   {[
@@ -342,7 +410,7 @@ function Index() {
                     },
                     {
                       label: "Open Source",
-                      lines: ["Giskard AI — PR #2440 merged", "pgmpy — PR in review"],
+                      lines: ["Giskard AI — Contributed Bias LLM Judge (PR #2440)", "pgmpy — PR in review"],
                     },
                     {
                       label: "Competitions",
@@ -395,11 +463,20 @@ function Index() {
 
           <div className="mt-12 flex flex-wrap items-center gap-6">
             <a
-              href={`mailto:${EMAIL}`}
+              href={MAILTO}
               className="inline-flex h-[52px] w-full items-center justify-center bg-ink-foreground px-8 text-sm font-medium text-ink transition-colors duration-250 hover:bg-primary hover:text-primary-foreground active:scale-[0.98] sm:w-auto"
             >
               Send a Message →
             </a>
+            <a
+              href={resumeAsset.url}
+              download="Kushagra_Bhargava_ML_Resume.pdf"
+              className="inline-flex h-[52px] w-full items-center justify-center gap-2 border border-ink-border px-8 text-sm font-medium text-ink-foreground transition-colors duration-200 hover:border-ink-foreground active:scale-[0.98] sm:w-auto"
+            >
+              <Download className="size-4" strokeWidth={1.5} />
+              Download Resume
+            </a>
+
             <span className="inline-flex items-center gap-2.5 text-[13px] font-medium text-ink-foreground">
               <AvailabilityDot />
               Available for Internships &amp; PPO

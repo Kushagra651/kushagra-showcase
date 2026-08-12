@@ -38,6 +38,7 @@ const PROJECTS = [
     description:
       "Automated drift detection using KS-test and chi-squared tests with Airflow-orchestrated retraining. 3-gate MLflow promotion system with zero-downtime model swaps.",
     stack: ["MLflow", "Airflow", "Prometheus", "Grafana", "FastAPI", "Docker"],
+    github: "https://github.com/Kushagra651/SentinelML",
   },
   {
     category: "LLM · RAG · RETRIEVAL",
@@ -46,6 +47,17 @@ const PROJECTS = [
     description:
       "Metadata-filtered RAG pipeline on 768-dim Qdrant embeddings over 50+ enterprise documents. LLM decomposition layer with parallel sub-query execution.",
     stack: ["Qdrant", "Ollama", "FastAPI", "Docker", "LangChain"],
+    github: "https://github.com/Kushagra651/EnterpriseRAG",
+  },
+  {
+    category: "LLM · FINE-TUNING · QLORA",
+    title: "LexRA: Legal Document Fine-Tuning",
+    metric: "52.8% perplexity reduction · 22K+ legal docs · live HuggingFace demo",
+    description:
+      "TinyLlama fine-tuned via QLoRA on 22K+ legal documents with 4-bit quantization. Live demo deployed on HuggingFace Spaces.",
+    stack: ["TinyLlama", "QLoRA", "PEFT", "HuggingFace", "4-bit Quantization"],
+    github: "https://github.com/Kushagra651/LexRA",
+    demo: "https://huggingface.co/spaces/aapnakaamkar/LexRA",
   },
   {
     category: "DEEP LEARNING · RETRIEVAL",
@@ -54,6 +66,7 @@ const PROJECTS = [
     description:
       "Deep retrieval model on MovieLens-1M using contrastive loss and hard-negative sampling. FAISS ANN index for sub-2ms top-K retrieval. Dockerized FastAPI + Streamlit serving stack.",
     stack: ["PyTorch", "FAISS", "FastAPI", "Docker", "Contrastive Learning"],
+    github: "https://github.com/Kushagra651/Two-Tower-Recommendation-System",
   },
   {
     category: "MLOPS · INTERNSHIP",
@@ -62,6 +75,7 @@ const PROJECTS = [
     description:
       "End-to-end ML pipeline with SMOTE balancing, 7-classifier benchmark, 4-tier FastAPI scoring service, and Airflow batch inference. Stakeholder time-to-insight cut from days to 30 seconds.",
     stack: ["XGBoost", "FastAPI", "Airflow", "Streamlit", "PostgreSQL", "Docker"],
+    github: "https://github.com/kushagra651",
   },
 ];
 
@@ -70,18 +84,25 @@ const ARTICLES = [
     date: "MLOps · Dec 2024",
     title: "How I Built a Production RAG System That Actually Works",
     excerpt: "Retrieval quality is an engineering problem, not a prompt problem.",
+    note: "Chunking, metadata filters, and the evaluation loop that took Precision@5 from 0.62 to 0.81.",
+    href: "https://substack.com/@kushagrabhargava",
   },
   {
     date: "ML Monitoring · Nov 2024",
     title: "Drift Detection in the Real World: Beyond the Textbook",
     excerpt: "What KS-tests miss, and how to catch silent model decay in production.",
+    note: "Seven drift types, alert thresholds that don't cry wolf, and when to actually retrain.",
+    href: "https://substack.com/@kushagrabhargava",
   },
   {
     date: "GenAI · Oct 2024",
     title: "Fine-Tuning LLMs on a Budget: QLoRA in Practice",
     excerpt: "A single consumer GPU, one dataset, and the trade-offs that matter.",
+    note: "4-bit quantization, LoRA rank choices, and the 52.8% perplexity drop behind LexRA.",
+    href: "https://substack.com/@kushagrabhargava",
   },
 ];
+
 
 function CopyEmail() {
   const [copied, setCopied] = useState(false);

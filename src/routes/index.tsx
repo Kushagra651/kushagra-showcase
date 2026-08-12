@@ -30,8 +30,21 @@ export const Route = createFileRoute("/")({
 
 const EMAIL = "kushagrabhargava93@gmail.com";
 const PHONE = "+91 63506 55535";
+const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent(
+  "ML/MLOps opportunity — let's talk",
+)}&body=${encodeURIComponent("Hi Kushagra,\n\nI came across your portfolio and ")}`;
 
-const PROJECTS = [
+type Project = {
+  category: string;
+  title: string;
+  metric: string;
+  description: string;
+  stack: string[];
+  github: string;
+  demo?: string;
+};
+
+const PROJECTS: Project[] = [
   {
     category: "MLOPS · MONITORING",
     title: "SentinelML: Production ML Monitoring",

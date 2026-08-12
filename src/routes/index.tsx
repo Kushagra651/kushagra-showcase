@@ -358,6 +358,15 @@ function Index() {
               <p className="mt-16 max-w-[20ch] text-[34px] leading-[1.08] font-bold tracking-[-0.03em] sm:max-w-[24ch] sm:text-[42px] lg:text-[52px]">
                 I build ML systems end-to-end — from raw data to monitored production.
               </p>
+              <a
+                href="https://github.com/Giskard-AI/giskard/pull/2440"
+                target="_blank"
+                rel="noreferrer"
+                className="mt-10 inline-flex items-center gap-2.5 border border-hairline bg-card px-4 py-2.5 text-[13px] font-medium text-foreground transition-colors duration-200 hover:border-foreground"
+              >
+                <AvailabilityDot />
+                Giskard AI · Contributed Bias LLM Judge (PR #2440) →
+              </a>
             </Reveal>
             <div className="mt-16 grid gap-16 lg:grid-cols-[55fr_45fr]">
               <Reveal>
@@ -365,13 +374,13 @@ function Index() {
                   I&apos;m a final-year Information Science &amp; Engineering student at Dayananda
                   Sagar College of Engineering, Bengaluru (CGPA: 8.83). I&apos;ve shipped real ML
                   pipelines at Fitin, contributed a Bias LLM Judge to Giskard AI&apos;s production
-                  codebase (PR #2440 merged), and co-authored a generalized continuous
-                  structure-scoring framework for pgmpy. I&apos;m Oracle Data Science Professional
-                  certified, ranked top 16% on Kaggle Spaceship Titanic, and actively publishing
-                  ML/GenAI writing on Substack. Open to internships, PPO conversations, and
-                  remote-first roles.
+                  codebase (PR #2440), and co-authored a generalized continuous structure-scoring
+                  framework for pgmpy. I&apos;m Oracle Data Science Professional certified, ranked
+                  top 16% on Kaggle Spaceship Titanic, and actively publishing ML/GenAI writing on
+                  Substack. Open to internships, PPO conversations, and remote-first roles.
                 </p>
               </Reveal>
+
               <Reveal delay={80}>
                 <dl className="flex flex-col gap-10">
                   {[

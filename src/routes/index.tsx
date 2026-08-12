@@ -284,14 +284,27 @@ function Index() {
                         </li>
                       ))}
                     </ul>
-                    <a
-                      href="https://github.com/kushagra651"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="link-underline mt-8 inline-block self-start text-[13px] font-medium text-foreground transition-colors duration-200 hover:text-primary"
-                    >
-                      GitHub →
-                    </a>
+                    <div className="mt-8 flex flex-wrap items-center gap-6">
+                      <a
+                        href={p.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="link-underline inline-block text-[13px] font-medium text-foreground transition-colors duration-200 hover:text-primary"
+                      >
+                        GitHub →
+                      </a>
+                      {p.demo && (
+                        <a
+                          href={p.demo}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="link-underline inline-block text-[13px] font-medium text-primary"
+                        >
+                          Live Demo →
+                        </a>
+                      )}
+                    </div>
+
                   </div>
                 </Reveal>
               ))}

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Copy, Download } from "lucide-react";
-import headshot from "@/assets/headshot.jpg.asset.json";
+import headshot from "@/assets/headshot2.png.asset.json";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import { SiteNav } from "@/components/site-nav";
 import { Reveal } from "@/components/reveal";
@@ -48,20 +48,29 @@ const PROJECTS: Project[] = [
   {
     category: "MLOPS · MONITORING",
     title: "SentinelML: Production ML Monitoring",
-    metric: "7 drift types · zero manual intervention · live Grafana dashboards",
+    metric: "7 drift types · <20ms p50 inference · 560ms agent latency",
     description:
-      "Automated drift detection using KS-test and chi-squared tests with Airflow-orchestrated retraining. 3-gate MLflow promotion system with zero-downtime model swaps.",
-    stack: ["MLflow", "Airflow", "Prometheus", "Grafana", "FastAPI", "Docker"],
+      "KS-test, chi-squared, and PSI drift detection with Airflow-orchestrated retraining on threshold breach — 100% of manual model maintenance eliminated. Custom stdlib Prometheus exporter across a 9-service Docker platform, a 3-gate MLflow promotion pipeline with symlink zero-downtime reloads, and a LangGraph ReAct agent for natural-language system queries.",
+    stack: ["MLflow", "Airflow", "Prometheus", "Grafana", "LangGraph", "Docker"],
     github: "https://github.com/Kushagra651/SentinelML",
   },
   {
-    category: "LLM · RAG · RETRIEVAL",
-    title: "EnterpriseRAG: Production Document Retrieval",
-    metric: "Precision@5: 0.62 → 0.81 · 91% query-routing accuracy",
+    category: "LLM · RAG · FINANCIAL DOCS",
+    title: "FintelRAG: Financial Document Intelligence",
+    metric: "Faithfulness 0.48 → 0.89 · context precision 1.00 · 70% latency cut",
     description:
-      "Metadata-filtered RAG pipeline on 768-dim Qdrant embeddings over 50+ enterprise documents. LLM decomposition layer with parallel sub-query execution.",
-    stack: ["Qdrant", "Ollama", "FastAPI", "Docker", "LangChain"],
-    github: "https://github.com/Kushagra651/EnterpriseRAG",
+      "Section-aware chunking with hybrid BM25 + dense retrieval, RRF fusion (k=60), and LLM reranking over 4,737 SEC 10-K chunks. Zero data egress via local Ollama embeddings and a two-model LangGraph strategy — llama-3.1-8b for lookups, llama-3.3-70b for cross-company synthesis.",
+    stack: ["Qdrant", "BM25", "LangGraph", "Groq", "DeepEval", "Ollama"],
+    github: "https://github.com/Kushagra651/FintelRAG",
+  },
+  {
+    category: "DEEP LEARNING · RETRIEVAL",
+    title: "Two-Tower Neural RecSys",
+    metric: "NDCG@10: 0.259 · Recall@10: 0.481 · sub-2ms p99",
+    description:
+      "In-batch InfoNCE contrastive loss with popularity-weighted hard negatives on MovieLens-1M (1M interactions, 95.5% sparsity). Beats MF cold-start NDCG@10 by 17% on demographics alone; FAISS IndexFlatIP served via Dockerized FastAPI with 23 tests.",
+    stack: ["PyTorch", "FAISS", "FastAPI", "Docker", "Contrastive Learning"],
+    github: "https://github.com/Kushagra651/Two-Tower-Recommendation-System",
   },
   {
     category: "LLM · FINE-TUNING · QLORA",
@@ -74,21 +83,12 @@ const PROJECTS: Project[] = [
     demo: "https://huggingface.co/spaces/aapnakaamkar/LexRA",
   },
   {
-    category: "DEEP LEARNING · RETRIEVAL",
-    title: "Two-Tower Recommendation System",
-    metric: "NDCG@10: 0.24 · Recall@10: 0.45 · sub-2ms p99",
-    description:
-      "Deep retrieval model on MovieLens-1M using contrastive loss and hard-negative sampling. FAISS ANN index for sub-2ms top-K retrieval. Dockerized FastAPI + Streamlit serving stack.",
-    stack: ["PyTorch", "FAISS", "FastAPI", "Docker", "Contrastive Learning"],
-    github: "https://github.com/Kushagra651/Two-Tower-Recommendation-System",
-  },
-  {
     category: "MLOPS · INTERNSHIP",
     title: "Churn Prediction Pipeline @ Fitin",
-    metric: "ROC-AUC: 0.91 · 18% above baseline · 100K+ records",
+    metric: "ROC-AUC 0.73 → 0.91 (18% lift) · 100K+ records · <30s to insight",
     description:
-      "End-to-end ML pipeline with SMOTE balancing, 7-classifier benchmark, 4-tier FastAPI scoring service, and Airflow batch inference. Stakeholder time-to-insight cut from days to 30 seconds.",
-    stack: ["XGBoost", "FastAPI", "Airflow", "Streamlit", "PostgreSQL", "Docker"],
+      "Interaction feature engineering, SMOTE balancing, and a 7-classifier benchmark under 5-fold stratified CV. 4-tier FastAPI scoring service with Airflow batch inference, a Streamlit dashboard on PostgreSQL, and CI/CD with symlink-based zero-downtime model swaps.",
+    stack: ["XGBoost", "FastAPI", "Airflow", "Streamlit", "PostgreSQL", "GitHub Actions"],
     github: "https://github.com/kushagra651",
   },
 ];

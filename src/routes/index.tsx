@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Copy, Download } from "lucide-react";
-import headshot from "@/assets/headshot.jpg.asset.json";
+import headshot from "@/assets/headshot2.png.asset.json";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import { SiteNav } from "@/components/site-nav";
 import { Reveal } from "@/components/reveal";
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "ML/MLOps engineer in Bengaluru. Churn prediction at 0.91 AUC, retrieval at sub-2ms p99, RAG at 0.81 Precision@5. PyTorch, FastAPI, Airflow, AWS.",
+          "ML/MLOps engineer in Bengaluru. Churn prediction at 0.91 AUC, retrieval at sub-2ms p99, RAG faithfulness at 0.89. PyTorch, FastAPI, Airflow, LangGraph, AWS.",
       },
       { property: "og:title", content: "Kushagra Bhargava — ML & MLOps Engineer" },
       {
@@ -48,20 +48,29 @@ const PROJECTS: Project[] = [
   {
     category: "MLOPS · MONITORING",
     title: "SentinelML: Production ML Monitoring",
-    metric: "7 drift types · zero manual intervention · live Grafana dashboards",
+    metric: "7 drift types · <20ms p50 inference · 560ms agent latency",
     description:
-      "Automated drift detection using KS-test and chi-squared tests with Airflow-orchestrated retraining. 3-gate MLflow promotion system with zero-downtime model swaps.",
-    stack: ["MLflow", "Airflow", "Prometheus", "Grafana", "FastAPI", "Docker"],
+      "KS-test, chi-squared, and PSI drift detection with Airflow-orchestrated retraining on threshold breach — 100% of manual model maintenance eliminated. Custom stdlib Prometheus exporter across a 9-service Docker platform, a 3-gate MLflow promotion pipeline with symlink zero-downtime reloads, and a LangGraph ReAct agent for natural-language system queries.",
+    stack: ["MLflow", "Airflow", "Prometheus", "Grafana", "LangGraph", "Docker"],
     github: "https://github.com/Kushagra651/SentinelML",
   },
   {
-    category: "LLM · RAG · RETRIEVAL",
-    title: "EnterpriseRAG: Production Document Retrieval",
-    metric: "Precision@5: 0.62 → 0.81 · 91% query-routing accuracy",
+    category: "LLM · RAG · FINANCIAL DOCS",
+    title: "FintelRAG: Financial Document Intelligence",
+    metric: "Faithfulness 0.48 → 0.89 · context precision 1.00 · 70% latency cut",
     description:
-      "Metadata-filtered RAG pipeline on 768-dim Qdrant embeddings over 50+ enterprise documents. LLM decomposition layer with parallel sub-query execution.",
-    stack: ["Qdrant", "Ollama", "FastAPI", "Docker", "LangChain"],
-    github: "https://github.com/Kushagra651/EnterpriseRAG",
+      "Section-aware chunking with hybrid BM25 + dense retrieval, RRF fusion (k=60), and LLM reranking over 4,737 SEC 10-K chunks. Zero data egress via local Ollama embeddings and a two-model LangGraph strategy — llama-3.1-8b for lookups, llama-3.3-70b for cross-company synthesis.",
+    stack: ["Qdrant", "BM25", "LangGraph", "Groq", "DeepEval", "Ollama"],
+    github: "https://github.com/Kushagra651/FintelRAG",
+  },
+  {
+    category: "DEEP LEARNING · RETRIEVAL",
+    title: "Two-Tower Neural RecSys",
+    metric: "NDCG@10: 0.259 · Recall@10: 0.481 · sub-2ms p99",
+    description:
+      "In-batch InfoNCE contrastive loss with popularity-weighted hard negatives on MovieLens-1M (1M interactions, 95.5% sparsity). Beats MF cold-start NDCG@10 by 17% on demographics alone; FAISS IndexFlatIP served via Dockerized FastAPI with 23 tests.",
+    stack: ["PyTorch", "FAISS", "FastAPI", "Docker", "Contrastive Learning"],
+    github: "https://github.com/Kushagra651/Two-Tower-Recommendation-System",
   },
   {
     category: "LLM · FINE-TUNING · QLORA",
@@ -74,21 +83,12 @@ const PROJECTS: Project[] = [
     demo: "https://huggingface.co/spaces/aapnakaamkar/LexRA",
   },
   {
-    category: "DEEP LEARNING · RETRIEVAL",
-    title: "Two-Tower Recommendation System",
-    metric: "NDCG@10: 0.24 · Recall@10: 0.45 · sub-2ms p99",
-    description:
-      "Deep retrieval model on MovieLens-1M using contrastive loss and hard-negative sampling. FAISS ANN index for sub-2ms top-K retrieval. Dockerized FastAPI + Streamlit serving stack.",
-    stack: ["PyTorch", "FAISS", "FastAPI", "Docker", "Contrastive Learning"],
-    github: "https://github.com/Kushagra651/Two-Tower-Recommendation-System",
-  },
-  {
     category: "MLOPS · INTERNSHIP",
     title: "Churn Prediction Pipeline @ Fitin",
-    metric: "ROC-AUC: 0.91 · 18% above baseline · 100K+ records",
+    metric: "ROC-AUC 0.73 → 0.91 (18% lift) · 100K+ records · <30s to insight",
     description:
-      "End-to-end ML pipeline with SMOTE balancing, 7-classifier benchmark, 4-tier FastAPI scoring service, and Airflow batch inference. Stakeholder time-to-insight cut from days to 30 seconds.",
-    stack: ["XGBoost", "FastAPI", "Airflow", "Streamlit", "PostgreSQL", "Docker"],
+      "Interaction feature engineering, SMOTE balancing, and a 7-classifier benchmark under 5-fold stratified CV. 4-tier FastAPI scoring service with Airflow batch inference, a Streamlit dashboard on PostgreSQL, and CI/CD with symlink-based zero-downtime model swaps.",
+    stack: ["XGBoost", "FastAPI", "Airflow", "Streamlit", "PostgreSQL", "GitHub Actions"],
     github: "https://github.com/kushagra651",
   },
 ];
@@ -98,7 +98,7 @@ const ARTICLES = [
     date: "MLOps · Dec 2024",
     title: "How I Built a Production RAG System That Actually Works",
     excerpt: "Retrieval quality is an engineering problem, not a prompt problem.",
-    note: "Chunking, metadata filters, and the evaluation loop that took Precision@5 from 0.62 to 0.81.",
+    note: "Section-aware chunking, hybrid BM25 + dense retrieval, and the eval loop that took faithfulness from 0.48 to 0.89.",
     href: "https://substack.com/@kushagrabhargava",
   },
   {
@@ -207,7 +207,7 @@ function Index() {
               className="kb-rise mt-8 text-xl font-medium text-foreground"
               style={{ animationDelay: "300ms" }}
             >
-              I build models that ship.
+              I don&apos;t just train models — I ship systems that run at 3am without me.
             </p>
             <p
               className="kb-rise mt-5 max-w-[52ch] text-[17px] text-body-text"
@@ -216,7 +216,7 @@ function Index() {
               End-to-end MLOps — churn prediction at{" "}
               <span className="font-mono text-[15px]">0.91 AUC</span>, retrieval at{" "}
               <span className="font-mono text-[15px]">sub-2ms</span> p99, RAG at{" "}
-              <span className="font-mono text-[15px]">0.81</span> Precision@5. Stack: PyTorch ·
+              <span className="font-mono text-[15px]">0.89</span> faithfulness. Stack: PyTorch ·
               FastAPI · Airflow · AWS.
             </p>
             <div
@@ -385,7 +385,7 @@ function Index() {
               <Reveal>
                 <p className="text-[17px] text-body-text">
                   I&apos;m a final-year Information Science &amp; Engineering student at Dayananda
-                  Sagar College of Engineering, Bengaluru (CGPA: 8.83). I&apos;ve shipped real ML
+                  Sagar College of Engineering, Bengaluru (CGPA: 8.58). I&apos;ve shipped real ML
                   pipelines at Fitin, contributed a Bias LLM Judge to Giskard AI&apos;s production
                   codebase (PR #2440), and co-authored a generalized continuous structure-scoring
                   framework for pgmpy. I&apos;m Oracle Data Science Professional certified, ranked
@@ -401,7 +401,7 @@ function Index() {
                       label: "Education",
                       lines: [
                         "B.E. Information Science & Engineering",
-                        "DSCE Bengaluru · CGPA 8.83 · 2023–2027",
+                        "DSCE Bengaluru · CGPA 8.58 · 2023–2027",
                       ],
                     },
                     {

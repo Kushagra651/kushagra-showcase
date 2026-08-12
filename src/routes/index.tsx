@@ -397,7 +397,7 @@ function Index() {
                     },
                     {
                       label: "Open Source",
-                      lines: ["Giskard AI — PR #2440 merged", "pgmpy — PR in review"],
+                      lines: ["Giskard AI — Contributed Bias LLM Judge (PR #2440)", "pgmpy — PR in review"],
                     },
                     {
                       label: "Competitions",

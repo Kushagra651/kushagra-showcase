@@ -170,12 +170,12 @@ function Index() {
 
       <main>
         {/* HERO */}
-        <section className="shell grid gap-16 py-24 lg:grid-cols-[60fr_40fr] lg:py-[120px]">
+        <section className="shell grid gap-16 py-12 lg:grid-cols-[60fr_40fr] lg:py-16">
           <div>
             <p className="kb-rise label-xs text-muted-foreground">
               ML Engineer · MLOps · Bengaluru
             </p>
-            <h1 className="mt-6 text-[56px] leading-[0.92] font-extrabold tracking-[-0.04em] sm:text-[80px] lg:text-[104px]">
+            <h1 className="mt-4 text-[56px] leading-[0.92] font-extrabold tracking-[-0.04em] sm:text-[80px] lg:text-[104px]">
               <span
                 className="kb-rise block"
                 style={{ animationDelay: "80ms" }}
@@ -190,13 +190,13 @@ function Index() {
               </span>
             </h1>
             <p
-              className="kb-rise mt-10 text-xl font-medium text-foreground"
+              className="kb-rise mt-8 text-xl font-medium text-foreground"
               style={{ animationDelay: "300ms" }}
             >
               I build models that ship.
             </p>
             <p
-              className="kb-rise mt-6 max-w-[52ch] text-[17px] text-body-text"
+              className="kb-rise mt-5 max-w-[52ch] text-[17px] text-body-text"
               style={{ animationDelay: "360ms" }}
             >
               End-to-end MLOps — churn prediction at{" "}
@@ -206,7 +206,7 @@ function Index() {
               FastAPI · Airflow · AWS.
             </p>
             <div
-              className="kb-rise mt-10 flex flex-wrap items-center gap-6"
+              className="kb-rise mt-8 flex flex-wrap items-center gap-4"
               style={{ animationDelay: "420ms" }}
             >
               <a
@@ -215,12 +215,21 @@ function Index() {
               >
                 Get in Touch →
               </a>
+              <a
+                href={resumeAsset.url}
+                download="Kushagra_Bhargava_ML_Resume.pdf"
+                className="inline-flex h-12 items-center justify-center gap-2 border border-hairline bg-card px-7 text-sm font-medium text-foreground transition-colors duration-200 hover:border-foreground active:scale-[0.98]"
+              >
+                <Download className="size-4" strokeWidth={1.5} />
+                Download Resume
+              </a>
               <span className="inline-flex items-center gap-2.5 text-[13px] font-medium text-muted-foreground">
                 <AvailabilityDot />
                 Available for Internships &amp; PPO
               </span>
             </div>
           </div>
+
 
           <div className="kb-fade" style={{ animationDelay: "300ms" }}>
             <img

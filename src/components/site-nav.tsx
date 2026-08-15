@@ -19,7 +19,7 @@ export function SiteNav() {
   }, [open]);
 
   return (
-    <header className="kb-fade border-b border-hairline bg-background">
+    <header className="kb-fade relative z-50 border-b border-hairline bg-background">
       <div className="shell flex h-[72px] items-center justify-between">
         <a href="#top" className="text-[22px] font-bold tracking-tight text-foreground">
           KB
@@ -47,7 +47,12 @@ export function SiteNav() {
       </div>
 
       {open && (
-        <div className="kb-fade fixed inset-0 z-50 bg-ink md:hidden">
+        <div
+          className="fixed inset-0 z-[100] h-screen w-screen bg-ink md:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+        >
           <div className="shell flex h-[72px] items-center justify-end">
             <button type="button" aria-label="Close menu" onClick={() => setOpen(false)}>
               <X className="size-7 text-ink-foreground" strokeWidth={1.5} />

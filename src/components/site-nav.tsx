@@ -19,7 +19,7 @@ export function SiteNav() {
   }, [open]);
 
   return (
-    <header className="kb-fade border-b border-hairline bg-background">
+    <header className="kb-fade relative z-50 border-b border-hairline bg-background">
       <div className="shell flex h-[72px] items-center justify-between">
         <a href="#top" className="text-[22px] font-bold tracking-tight text-foreground">
           KB

@@ -63,15 +63,15 @@
 
 :root {
   --radius: 0rem;
-  --background: oklch(0.976 0.003 91.5);
+  --background: oklch(0.979 0.032 35.4);
   --foreground: oklch(0.16 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.16 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.16 0 0);
-  --primary: oklch(0.548 0.224 262.5);
+  --primary: oklch(0.593 0.205 271.3);
   --primary-foreground: oklch(1 0 0);
-  --primary-hover: oklch(0.452 0.211 263.5);
+  --primary-hover: oklch(0.493 0.192 271.3);
   --secondary: oklch(0.955 0 0);
   --secondary-foreground: oklch(0.16 0 0);
   --muted: oklch(0.955 0 0);
@@ -84,7 +84,7 @@
   --border: oklch(0.905 0 0);
   --hairline: oklch(0.888 0 0);
   --input: oklch(0.905 0 0);
-  --ring: oklch(0.548 0.224 262.5);
+  --ring: oklch(0.593 0.205 271.3);
   --ink: oklch(0.16 0 0);
   --ink-foreground: oklch(1 0 0);
   --ink-muted: oklch(0.62 0 0);

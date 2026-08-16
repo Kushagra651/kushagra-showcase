@@ -164,7 +164,9 @@ function SectionHead({
 }) {
   return (
     <div className="mb-16 flex flex-wrap items-baseline justify-between gap-4">
-      <h2 className="text-sm font-bold tracking-[0.02em] text-foreground uppercase">{label}</h2>
+      <h2 className="font-mono text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase">
+        {label}
+      </h2>
       <a
         href={actionHref}
         target="_blank"
@@ -186,7 +188,7 @@ function Index() {
         {/* HERO */}
         <section className="shell grid gap-16 py-12 lg:grid-cols-[60fr_40fr] lg:py-16">
           <div>
-            <p className="kb-rise label-xs text-muted-foreground">
+            <p className="kb-rise font-mono text-[11px] tracking-[0.08em] text-muted-foreground uppercase">
               ML Engineer · MLOps · Bengaluru
             </p>
             <h1 className="mt-4 text-[56px] leading-[0.92] font-extrabold tracking-[-0.04em] sm:text-[80px] lg:text-[104px]">
@@ -365,7 +367,7 @@ function Index() {
         <section id="about" className="border-t border-hairline">
           <div className="shell py-24 lg:py-[120px]">
             <Reveal>
-              <h2 className="text-sm font-bold tracking-[0.02em] text-foreground uppercase">
+              <h2 className="font-mono text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase">
                 about.
               </h2>
               <p className="mt-16 max-w-[20ch] text-[34px] leading-[1.08] font-bold tracking-[-0.03em] sm:max-w-[24ch] sm:text-[42px] lg:text-[52px]">

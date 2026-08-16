@@ -188,7 +188,7 @@ function Index() {
         {/* HERO */}
         <section className="shell grid gap-16 py-12 lg:grid-cols-[60fr_40fr] lg:py-16">
           <div>
-            <p className="kb-rise label-xs text-muted-foreground">
+            <p className="kb-rise font-mono text-[11px] tracking-[0.08em] text-muted-foreground uppercase">
               ML Engineer · MLOps · Bengaluru
             </p>
             <h1 className="mt-4 text-[56px] leading-[0.92] font-extrabold tracking-[-0.04em] sm:text-[80px] lg:text-[104px]">

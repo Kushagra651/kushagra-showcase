@@ -367,7 +367,7 @@ function Index() {
         <section id="about" className="border-t border-hairline">
           <div className="shell py-24 lg:py-[120px]">
             <Reveal>
-              <h2 className="text-sm font-bold tracking-[0.02em] text-foreground uppercase">
+              <h2 className="font-mono text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase">
                 about.
               </h2>
               <p className="mt-16 max-w-[20ch] text-[34px] leading-[1.08] font-bold tracking-[-0.03em] sm:max-w-[24ch] sm:text-[42px] lg:text-[52px]">

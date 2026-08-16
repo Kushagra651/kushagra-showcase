@@ -164,7 +164,9 @@ function SectionHead({
 }) {
   return (
     <div className="mb-16 flex flex-wrap items-baseline justify-between gap-4">
-      <h2 className="text-sm font-bold tracking-[0.02em] text-foreground uppercase">{label}</h2>
+      <h2 className="font-mono text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase">
+        {label}
+      </h2>
       <a
         href={actionHref}
         target="_blank"

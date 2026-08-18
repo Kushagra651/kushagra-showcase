@@ -5,6 +5,7 @@ import headshot from "@/assets/headshot2.png.asset.json";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import { SiteNav } from "@/components/site-nav";
 import { Reveal } from "@/components/reveal";
+import { ContactDialog } from "@/components/contact-dialog";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -180,6 +181,7 @@ function SectionHead({
 }
 
 function Index() {
+  const [contactOpen, setContactOpen] = useState(false);
   return (
     <div id="top" className="bg-background text-foreground">
       <SiteNav />
@@ -501,6 +503,8 @@ function Index() {
           </div>
         </div>
       </footer>
+
+      <ContactDialog open={contactOpen} onClose={() => setContactOpen(false)} email={EMAIL} />
     </div>
   );
 }

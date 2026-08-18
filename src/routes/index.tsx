@@ -464,12 +464,13 @@ function Index() {
           </h2>
 
           <div className="mt-12 flex flex-wrap items-center gap-6">
-            <a
-              href={MAILTO}
+            <button
+              type="button"
+              onClick={() => setContactOpen(true)}
               className="inline-flex h-[52px] w-full items-center justify-center bg-ink-foreground px-8 text-sm font-medium text-ink transition-colors duration-250 hover:bg-primary hover:text-primary-foreground active:scale-[0.98] sm:w-auto"
             >
               Send a Message →
-            </a>
+            </button>
             <a
               href={resumeAsset.url}
               download="Kushagra_Bhargava_ML_Resume.pdf"

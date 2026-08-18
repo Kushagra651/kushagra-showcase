@@ -5,6 +5,7 @@ import headshot from "@/assets/headshot2.png.asset.json";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import { SiteNav } from "@/components/site-nav";
 import { Reveal } from "@/components/reveal";
+import { ContactDialog } from "@/components/contact-dialog";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -30,9 +31,6 @@ export const Route = createFileRoute("/")({
 
 const EMAIL = "kushagrabhargava93@gmail.com";
 const PHONE = "+91 63506 55535";
-const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent(
-  "ML/MLOps opportunity — let's talk",
-)}&body=${encodeURIComponent("Hi Kushagra,\n\nI came across your portfolio and ")}`;
 
 type Project = {
   category: string;
@@ -180,6 +178,7 @@ function SectionHead({
 }
 
 function Index() {
+  const [contactOpen, setContactOpen] = useState(false);
   return (
     <div id="top" className="bg-background text-foreground">
       <SiteNav />
@@ -464,12 +463,13 @@ function Index() {
           </h2>
 
           <div className="mt-12 flex flex-wrap items-center gap-6">
-            <a
-              href={MAILTO}
+            <button
+              type="button"
+              onClick={() => setContactOpen(true)}
               className="inline-flex h-[52px] w-full items-center justify-center bg-ink-foreground px-8 text-sm font-medium text-ink transition-colors duration-250 hover:bg-primary hover:text-primary-foreground active:scale-[0.98] sm:w-auto"
             >
               Send a Message →
-            </a>
+            </button>
             <a
               href={resumeAsset.url}
               download="Kushagra_Bhargava_ML_Resume.pdf"
@@ -500,6 +500,8 @@ function Index() {
           </div>
         </div>
       </footer>
+
+      <ContactDialog open={contactOpen} onClose={() => setContactOpen(false)} email={EMAIL} />
     </div>
   );
 }

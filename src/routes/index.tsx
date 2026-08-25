@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Copy, Download } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Download, Mail } from "lucide-react";
 import headshot from "@/assets/headshot2.png.asset.json";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import { SiteNav } from "@/components/site-nav";
@@ -32,6 +32,30 @@ export const Route = createFileRoute("/")({
 const EMAIL = "kushagrabhargava93@gmail.com";
 const PHONE = "+91 63506 55535";
 
+const STATS = [
+  { value: "0.91", label: "Churn ROC-AUC" },
+  { value: "<2ms", label: "Retrieval p99" },
+  { value: "0.89", label: "RAG faithfulness" },
+  { value: "5", label: "Systems shipped" },
+];
+
+const MARQUEE = [
+  "PyTorch",
+  "FastAPI",
+  "Airflow",
+  "MLflow",
+  "LangGraph",
+  "Qdrant",
+  "FAISS",
+  "Docker",
+  "Prometheus",
+  "Grafana",
+  "AWS",
+  "PostgreSQL",
+  "XGBoost",
+  "QLoRA",
+];
+
 type Project = {
   category: string;
   title: string;
@@ -44,7 +68,7 @@ type Project = {
 
 const PROJECTS: Project[] = [
   {
-    category: "MLOPS · MONITORING",
+    category: "MLOps · Monitoring",
     title: "SentinelML: Production ML Monitoring",
     metric: "7 drift types · <20ms p50 inference · 560ms agent latency",
     description:
@@ -53,7 +77,7 @@ const PROJECTS: Project[] = [
     github: "https://github.com/Kushagra651/SentinelML",
   },
   {
-    category: "LLM · RAG · FINANCIAL DOCS",
+    category: "LLM · RAG · Financial Docs",
     title: "FintelRAG: Financial Document Intelligence",
     metric: "Faithfulness 0.48 → 0.89 · context precision 1.00 · 70% latency cut",
     description:
@@ -62,7 +86,7 @@ const PROJECTS: Project[] = [
     github: "https://github.com/Kushagra651/FintelRAG",
   },
   {
-    category: "DEEP LEARNING · RETRIEVAL",
+    category: "Deep Learning · Retrieval",
     title: "Two-Tower Neural RecSys",
     metric: "NDCG@10: 0.259 · Recall@10: 0.481 · sub-2ms p99",
     description:
@@ -71,7 +95,7 @@ const PROJECTS: Project[] = [
     github: "https://github.com/Kushagra651/Two-Tower-Recommendation-System",
   },
   {
-    category: "LLM · FINE-TUNING · QLORA",
+    category: "LLM · Fine-tuning · QLoRA",
     title: "LexRA: Legal Document Fine-Tuning",
     metric: "52.8% perplexity reduction · 22K+ legal docs · live HuggingFace demo",
     description:
@@ -81,7 +105,7 @@ const PROJECTS: Project[] = [
     demo: "https://huggingface.co/spaces/aapnakaamkar/LexRA",
   },
   {
-    category: "MLOPS · INTERNSHIP",
+    category: "MLOps · Internship",
     title: "Churn Prediction Pipeline @ Fitin",
     metric: "ROC-AUC 0.73 → 0.91 (18% lift) · 100K+ records · <30s to insight",
     description:
@@ -115,6 +139,12 @@ const ARTICLES = [
   },
 ];
 
+const SOCIALS = [
+  { label: "LinkedIn", href: "https://linkedin.com/in/kushagrabhargava651" },
+  { label: "GitHub", href: "https://github.com/kushagra651" },
+  { label: "Substack", href: "https://substack.com/@kushagrabhargava" },
+  { label: "Email", href: `mailto:${EMAIL}` },
+];
 
 function CopyEmail() {
   const [copied, setCopied] = useState(false);
@@ -126,17 +156,14 @@ function CopyEmail() {
         setCopied(true);
         setTimeout(() => setCopied(false), 1500);
       }}
-      className="group inline-flex items-center gap-2 text-[13px] text-muted-foreground transition-colors duration-200 hover:text-foreground active:scale-[0.98]"
+      className="inline-flex items-center gap-2 rounded-full border border-hairline px-3.5 py-1.5 font-mono text-[12px] text-muted-foreground transition-colors duration-200 hover:border-primary hover:text-foreground active:scale-[0.98]"
       aria-label={`Copy email address ${EMAIL}`}
     >
-      <span>{EMAIL}</span>
+      <span className="truncate">{EMAIL}</span>
       {copied ? (
-        <span className="inline-flex items-center gap-1 text-primary">
-          <Check className="size-3.5" strokeWidth={2} />
-          Copied
-        </span>
+        <Check className="size-3.5 shrink-0 text-primary" strokeWidth={2} />
       ) : (
-        <Copy className="size-3.5" strokeWidth={1.5} />
+        <Copy className="size-3.5 shrink-0" strokeWidth={1.5} />
       )}
     </button>
   );
@@ -146,179 +173,256 @@ function AvailabilityDot({ tone = "accent" }: { tone?: "accent" | "light" }) {
   return (
     <span
       aria-hidden
-      className={`kb-dot inline-block size-2 rounded-full ${tone === "accent" ? "bg-primary" : "bg-ink-foreground"}`}
+      className={`kb-dot inline-block size-2 shrink-0 rounded-full ${
+        tone === "accent" ? "bg-primary" : "bg-ink-foreground"
+      }`}
     />
   );
 }
 
 function SectionHead({
+  index,
   label,
+  title,
   actionLabel,
   actionHref,
 }: {
+  index: string;
   label: string;
-  actionLabel: string;
-  actionHref: string;
+  title: string;
+  actionLabel?: string;
+  actionHref?: string;
 }) {
   return (
-    <div className="mb-16 flex flex-wrap items-baseline justify-between gap-4">
-      <h2 className="font-mono text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase">
-        {label}
-      </h2>
-      <a
-        href={actionHref}
-        target="_blank"
-        rel="noreferrer"
-        className="link-underline text-[13px] font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground"
-      >
-        {actionLabel}
-      </a>
+    <div className="mb-12 grid gap-6 border-b border-hairline pb-8 sm:mb-16 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+      <div className="min-w-0">
+        <p className="label-xs text-primary">
+          {index} / {label}
+        </p>
+        <h2 className="mt-4 text-[32px] leading-[1.05] font-bold tracking-[-0.03em] sm:text-[44px]">
+          {title}
+        </h2>
+      </div>
+      {actionLabel && actionHref && (
+        <a
+          href={actionHref}
+          target="_blank"
+          rel="noreferrer"
+          className="link-underline inline-flex shrink-0 items-center gap-1.5 text-[13px] font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground"
+        >
+          {actionLabel}
+          <ArrowUpRight className="size-4" strokeWidth={1.5} />
+        </a>
+      )}
     </div>
   );
 }
 
 function Index() {
   const [contactOpen, setContactOpen] = useState(false);
+
   return (
     <div id="top" className="bg-background text-foreground">
       <SiteNav />
 
       <main>
         {/* HERO */}
-        <section className="shell grid gap-16 py-12 lg:grid-cols-[60fr_40fr] lg:py-16">
-          <div>
-            <p className="kb-rise font-mono text-[11px] tracking-[0.08em] text-muted-foreground uppercase">
-              ML Engineer · MLOps · Bengaluru
-            </p>
-            <h1 className="mt-4 text-[56px] leading-[0.92] font-extrabold tracking-[-0.04em] sm:text-[80px] lg:text-[104px]">
-              <span
-                className="kb-rise block"
-                style={{ animationDelay: "80ms" }}
+        <section className="relative overflow-hidden pt-28 pb-16 sm:pt-36 lg:pt-40 lg:pb-24">
+          <div className="aurora" aria-hidden />
+          <div className="grid-lines" aria-hidden />
+
+          <div className="shell relative grid gap-12 lg:grid-cols-[1fr_360px] lg:items-center lg:gap-16">
+            <div className="min-w-0">
+              <div
+                className="kb-rise inline-flex items-center gap-2.5 rounded-full border border-hairline bg-primary-soft px-3.5 py-1.5"
+                style={{ animationDelay: "40ms" }}
               >
-                KUSHAGRA
-              </span>
-              <span
-                className="kb-rise block"
-                style={{ animationDelay: "180ms" }}
-              >
-                BHARGAVA
-              </span>
-            </h1>
-            <p
-              className="kb-rise mt-8 text-xl font-medium text-foreground"
-              style={{ animationDelay: "300ms" }}
-            >
-              I don&apos;t just train models — I ship systems that run at 3am without me.
-            </p>
-            <p
-              className="kb-rise mt-5 max-w-[52ch] text-[17px] text-body-text"
-              style={{ animationDelay: "360ms" }}
-            >
-              End-to-end MLOps — churn prediction at{" "}
-              <span className="font-mono text-[15px]">0.91 AUC</span>, retrieval at{" "}
-              <span className="font-mono text-[15px]">sub-2ms</span> p99, RAG at{" "}
-              <span className="font-mono text-[15px]">0.89</span> faithfulness. Stack: PyTorch ·
-              FastAPI · Airflow · AWS.
-            </p>
-            <div
-              className="kb-rise mt-8 flex flex-wrap items-center gap-4"
-              style={{ animationDelay: "420ms" }}
-            >
-              <a
-                href="#contact"
-                className="inline-flex h-12 items-center justify-center bg-primary px-7 text-sm font-medium text-primary-foreground transition-colors duration-200 hover:bg-primary-hover active:scale-[0.98]"
-              >
-                Get in Touch →
-              </a>
-              <a
-                href={resumeAsset.url}
-                download="Kushagra_Bhargava_ML_Resume.pdf"
-                className="inline-flex h-12 items-center justify-center gap-2 border border-hairline bg-card px-7 text-sm font-medium text-foreground transition-colors duration-200 hover:border-foreground active:scale-[0.98]"
-              >
-                <Download className="size-4" strokeWidth={1.5} />
-                Download Resume
-              </a>
-              <span className="inline-flex items-center gap-2.5 text-[13px] font-medium text-muted-foreground">
                 <AvailabilityDot />
-                Available for Internships &amp; PPO
-              </span>
+                <span className="font-mono text-[11px] tracking-[0.1em] text-foreground uppercase">
+                  Open to internships &amp; PPO · Bengaluru
+                </span>
+              </div>
+
+              <h1 className="mt-7 text-[46px] leading-[0.95] font-extrabold tracking-[-0.045em] sm:text-[72px] lg:text-[86px]">
+                <span className="kb-rise block" style={{ animationDelay: "100ms" }}>
+                  Kushagra
+                </span>
+                <span
+                  className="kb-rise block text-transparent"
+                  style={{
+                    animationDelay: "200ms",
+                    backgroundImage:
+                      "linear-gradient(100deg, var(--primary), var(--foreground) 65%)",
+                    WebkitBackgroundClip: "text",
+                    backgroundClip: "text",
+                  }}
+                >
+                  Bhargava
+                </span>
+              </h1>
+
+              <p
+                className="kb-rise mt-7 max-w-[26ch] text-[20px] leading-snug font-semibold text-foreground sm:max-w-[34ch] sm:text-[26px]"
+                style={{ animationDelay: "300ms" }}
+              >
+                I don&apos;t just train models — I ship systems that run at 3am without me.
+              </p>
+
+              <p
+                className="kb-rise mt-5 max-w-[54ch] text-[16px] text-body-text sm:text-[17px]"
+                style={{ animationDelay: "360ms" }}
+              >
+                ML &amp; MLOps engineer building the unglamorous half of machine learning:
+                monitoring, retrieval, retraining, and the pipelines that keep them honest in
+                production.
+              </p>
+
+              <div
+                className="kb-rise mt-9 flex flex-wrap items-center gap-3"
+                style={{ animationDelay: "420ms" }}
+              >
+                <button type="button" onClick={() => setContactOpen(true)} className="btn-primary">
+                  <Mail className="size-4" strokeWidth={2} />
+                  Get in touch
+                </button>
+                <a
+                  href={resumeAsset.url}
+                  download="Kushagra_Bhargava_ML_Resume.pdf"
+                  className="btn-ghost"
+                >
+                  <Download className="size-4" strokeWidth={1.5} />
+                  Download résumé
+                </a>
+              </div>
+
+              <div className="kb-fade mt-6" style={{ animationDelay: "520ms" }}>
+                <CopyEmail />
+              </div>
+            </div>
+
+            <div className="kb-fade relative mx-auto w-full max-w-[320px] lg:max-w-none" style={{ animationDelay: "260ms" }}>
+              <div className="relative rounded-3xl border border-hairline bg-card p-2 shadow-tile-hover">
+                <img
+                  src={headshot.url}
+                  width={1024}
+                  height={1024}
+                  alt="Portrait of Kushagra Bhargava, ML and MLOps engineer based in Bengaluru"
+                  className="aspect-square w-full rounded-[1.25rem] object-cover"
+                />
+              </div>
+              <div className="mt-4 grid grid-cols-2 gap-3">
+                {STATS.slice(0, 2).map((s) => (
+                  <div
+                    key={s.label}
+                    className="rounded-2xl border border-hairline bg-card px-4 py-3"
+                  >
+                    <p className="font-mono text-[18px] font-medium text-primary">{s.value}</p>
+                    <p className="mt-1 text-[11px] text-muted-foreground">{s.label}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
-
-          <div className="kb-fade" style={{ animationDelay: "300ms" }}>
-            <img
-              src={headshot.url}
-              width={1024}
-              height={1024}
-              alt="Portrait of Kushagra Bhargava, ML and MLOps engineer based in Bengaluru"
-              className="aspect-square w-full max-w-[320px] object-cover"
-            />
-            <div className="mt-6 flex flex-col items-start gap-1">
-              <CopyEmail />
-              <a
-                href={`tel:${PHONE.replace(/\s/g, "")}`}
-                className="text-[13px] text-muted-foreground transition-colors duration-200 hover:text-foreground"
-              >
-                {PHONE}
-              </a>
-            </div>
+          {/* STAT STRIP */}
+          <div className="shell relative mt-16 lg:mt-24">
+            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline sm:grid-cols-4">
+              {STATS.map((s) => (
+                <div key={s.label} className="bg-background px-5 py-6">
+                  <dt className="label-xs text-muted-foreground">{s.label}</dt>
+                  <dd className="mt-2 font-mono text-[26px] leading-none font-medium text-foreground">
+                    {s.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
+        {/* MARQUEE */}
+        <div className="marquee-mask border-y border-hairline py-4">
+          <div className="marquee-track gap-10">
+            {[...MARQUEE, ...MARQUEE].map((t, i) => (
+              <span
+                key={`${t}-${i}`}
+                className="font-mono text-[12px] tracking-[0.14em] whitespace-nowrap text-muted-foreground uppercase"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+
         {/* WORK */}
-        <section id="work" className="border-t border-hairline">
-          <div className="shell py-24 lg:py-[120px]">
+        <section id="work" className="scroll-mt-24">
+          <div className="shell py-20 lg:py-28">
             <Reveal>
               <SectionHead
-                label="work."
-                actionLabel="View All on GitHub →"
+                index="01"
+                label="Work"
+                title="Systems in production, not notebooks."
+                actionLabel="All repos on GitHub"
                 actionHref="https://github.com/kushagra651"
               />
             </Reveal>
-            <div className="grid gap-6 md:grid-cols-2">
+
+            <div className="grid gap-5 md:grid-cols-2">
               {PROJECTS.map((p, i) => (
-                <Reveal as="article" key={p.title} delay={i * 80}>
-                  <div className="flex h-full flex-col border border-hairline bg-card p-8 transition-shadow duration-300 hover:shadow-tile-hover">
-                    <p className="font-mono text-[11px] tracking-[0.08em] text-muted-foreground uppercase">
-                      {p.category}
-                    </p>
-                    <h3 className="mt-5 text-[22px] leading-tight font-bold tracking-[-0.02em]">
+                <Reveal
+                  as="article"
+                  key={p.title}
+                  delay={i * 70}
+                  className={i === 0 ? "md:col-span-2" : ""}
+                >
+                  <div className="card-surface flex h-full flex-col p-6 sm:p-8">
+                    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
+                      <p className="label-xs min-w-0 text-primary">{p.category}</p>
+                      <span className="shrink-0 font-mono text-[11px] text-muted-foreground">
+                        0{i + 1}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-4 text-[21px] leading-tight font-bold tracking-[-0.02em] sm:text-[25px]">
                       {p.title}
                     </h3>
-                    <p className="mt-3 font-mono text-[13px] text-primary">{p.metric}</p>
-                    <p className="mt-5 text-[15px] text-body-text">{p.description}</p>
+                    <p className="mt-3 font-mono text-[12.5px] leading-relaxed text-primary">
+                      {p.metric}
+                    </p>
+                    <p className="mt-4 text-[15px] text-body-text">{p.description}</p>
+
                     <ul className="mt-6 flex flex-wrap gap-2">
                       {p.stack.map((s) => (
                         <li
                           key={s}
-                          className="bg-secondary px-2.5 py-1 text-[11px] font-medium text-foreground"
+                          className="rounded-full border border-hairline px-3 py-1 font-mono text-[11px] text-muted-foreground"
                         >
                           {s}
                         </li>
                       ))}
                     </ul>
-                    <div className="mt-8 flex flex-wrap items-center gap-6">
+
+                    <div className="mt-auto flex flex-wrap items-center gap-5 pt-7">
                       <a
                         href={p.github}
                         target="_blank"
                         rel="noreferrer"
-                        className="link-underline inline-block text-[13px] font-medium text-foreground transition-colors duration-200 hover:text-primary"
+                        className="link-underline inline-flex items-center gap-1.5 text-[13px] font-medium text-foreground transition-colors duration-200 hover:text-primary"
                       >
-                        GitHub →
+                        GitHub
+                        <ArrowUpRight className="size-4" strokeWidth={1.5} />
                       </a>
                       {p.demo && (
                         <a
                           href={p.demo}
                           target="_blank"
                           rel="noreferrer"
-                          className="link-underline inline-block text-[13px] font-medium text-primary"
+                          className="link-underline inline-flex items-center gap-1.5 text-[13px] font-medium text-primary"
                         >
-                          Live Demo →
+                          Live demo
+                          <ArrowUpRight className="size-4" strokeWidth={1.5} />
                         </a>
                       )}
                     </div>
-
                   </div>
                 </Reveal>
               ))}
@@ -327,35 +431,40 @@ function Index() {
         </section>
 
         {/* WRITING */}
-        <section id="writing" className="border-t border-hairline">
-          <div className="shell py-24 lg:py-[120px]">
+        <section id="writing" className="scroll-mt-24 border-t border-hairline">
+          <div className="shell py-20 lg:py-28">
             <Reveal>
               <SectionHead
-                label="writing."
-                actionLabel="Read on Substack →"
+                index="02"
+                label="Writing"
+                title="Notes from shipping ML."
+                actionLabel="Read on Substack"
                 actionHref="https://substack.com/@kushagrabhargava"
               />
             </Reveal>
-            <div className="grid gap-6 md:grid-cols-3">
-              {ARTICLES.map((a, i) => (
-                <Reveal as="article" key={a.title} delay={i * 80}>
-                  <div className="flex h-full flex-col border border-hairline bg-card p-8 transition-shadow duration-300 hover:shadow-tile-hover">
-                    <p className="label-xs text-muted-foreground">{a.date}</p>
-                    <h3 className="mt-4 text-[18px] leading-snug font-bold tracking-[-0.02em]">
-                      {a.title}
-                    </h3>
-                    <p className="mt-3 text-sm text-muted-foreground">{a.excerpt}</p>
-                    <p className="mt-3 text-sm text-body-text">{a.note}</p>
-                    <a
-                      href={a.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="link-underline mt-6 inline-block self-start text-[13px] font-medium text-foreground transition-colors duration-200 hover:text-primary"
-                    >
-                      Read →
-                    </a>
 
-                  </div>
+            <div className="flex flex-col">
+              {ARTICLES.map((a, i) => (
+                <Reveal as="article" key={a.title} delay={i * 70}>
+                  <a
+                    href={a.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group grid gap-3 border-b border-hairline py-7 transition-colors duration-300 hover:border-primary sm:grid-cols-[180px_minmax(0,1fr)_auto] sm:items-start sm:gap-8"
+                  >
+                    <p className="label-xs text-muted-foreground">{a.date}</p>
+                    <div className="min-w-0">
+                      <h3 className="text-[19px] leading-snug font-bold tracking-[-0.02em] transition-colors duration-300 group-hover:text-primary sm:text-[22px]">
+                        {a.title}
+                      </h3>
+                      <p className="mt-2 text-[15px] text-body-text">{a.excerpt}</p>
+                      <p className="mt-1 text-[14px] text-muted-foreground">{a.note}</p>
+                    </div>
+                    <ArrowUpRight
+                      className="size-5 shrink-0 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:text-primary"
+                      strokeWidth={1.5}
+                    />
+                  </a>
                 </Reveal>
               ))}
             </div>
@@ -363,40 +472,42 @@ function Index() {
         </section>
 
         {/* ABOUT */}
-        <section id="about" className="border-t border-hairline">
-          <div className="shell py-24 lg:py-[120px]">
+        <section id="about" className="scroll-mt-24 border-t border-hairline">
+          <div className="shell py-20 lg:py-28">
             <Reveal>
-              <h2 className="font-mono text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase">
-                about.
-              </h2>
-              <p className="mt-16 max-w-[20ch] text-[34px] leading-[1.08] font-bold tracking-[-0.03em] sm:max-w-[24ch] sm:text-[42px] lg:text-[52px]">
-                I build ML systems end-to-end — from raw data to monitored production.
-              </p>
-              <a
-                href="https://github.com/Giskard-AI/giskard/pull/2440"
-                target="_blank"
-                rel="noreferrer"
-                className="mt-10 inline-flex items-center gap-2.5 border border-hairline bg-card px-4 py-2.5 text-[13px] font-medium text-foreground transition-colors duration-200 hover:border-foreground"
-              >
-                <AvailabilityDot />
-                Giskard AI · Contributed Bias LLM Judge (PR #2440) →
-              </a>
+              <SectionHead
+                index="03"
+                label="About"
+                title="From raw data to monitored production."
+              />
             </Reveal>
-            <div className="mt-16 grid gap-16 lg:grid-cols-[55fr_45fr]">
+
+            <div className="grid gap-12 lg:grid-cols-[55fr_45fr] lg:gap-16">
               <Reveal>
-                <p className="text-[17px] text-body-text">
-                  I&apos;m a final-year Information Science &amp; Engineering student at Dayananda
-                  Sagar College of Engineering, Bengaluru (CGPA: 8.58). I&apos;ve shipped real ML
-                  pipelines at Fitin, contributed a Bias LLM Judge to Giskard AI&apos;s production
-                  codebase (PR #2440), and co-authored a generalized continuous structure-scoring
-                  framework for pgmpy. I&apos;m Oracle Data Science Professional certified, ranked
-                  top 16% on Kaggle Spaceship Titanic, and actively publishing ML/GenAI writing on
-                  Substack. Open to internships, PPO conversations, and remote-first roles.
-                </p>
+                <div>
+                  <p className="text-[17px] text-body-text sm:text-[18px]">
+                    I&apos;m a final-year Information Science &amp; Engineering student at Dayananda
+                    Sagar College of Engineering, Bengaluru (CGPA 8.58). I&apos;ve shipped real ML
+                    pipelines at Fitin, contributed a Bias LLM Judge to Giskard AI&apos;s production
+                    codebase (PR #2440), and co-authored a generalized continuous structure-scoring
+                    framework for pgmpy. Oracle Data Science Professional certified, top 16% on
+                    Kaggle Spaceship Titanic, and publishing ML/GenAI writing on Substack.
+                  </p>
+                  <a
+                    href="https://github.com/Giskard-AI/giskard/pull/2440"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-hairline bg-primary-soft px-4 py-2.5 text-[13px] font-medium text-foreground transition-colors duration-200 hover:border-primary"
+                  >
+                    <AvailabilityDot />
+                    Giskard AI · Contributed Bias LLM Judge (PR #2440)
+                    <ArrowUpRight className="size-4" strokeWidth={1.5} />
+                  </a>
+                </div>
               </Reveal>
 
               <Reveal delay={80}>
-                <dl className="flex flex-col gap-10">
+                <dl className="grid gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline">
                   {[
                     {
                       label: "Education",
@@ -411,16 +522,19 @@ function Index() {
                     },
                     {
                       label: "Open Source",
-                      lines: ["Giskard AI — Contributed Bias LLM Judge (PR #2440)", "pgmpy — PR in review"],
+                      lines: [
+                        "Giskard AI — Contributed Bias LLM Judge (PR #2440)",
+                        "pgmpy — PR in review",
+                      ],
                     },
                     {
                       label: "Competitions",
                       lines: ["Kaggle Spaceship Titanic — Top 16%", "(350 / 2,247 teams)"],
                     },
                   ].map((b) => (
-                    <div key={b.label}>
+                    <div key={b.label} className="bg-background px-5 py-5">
                       <dt className="label-xs text-muted-foreground">{b.label}</dt>
-                      <dd className="mt-3 space-y-1 text-sm text-foreground">
+                      <dd className="mt-2 space-y-1 text-sm text-foreground">
                         {b.lines.map((l) => (
                           <p key={l}>{l}</p>
                         ))}
@@ -432,74 +546,90 @@ function Index() {
             </div>
           </div>
         </section>
+
+        {/* CONTACT */}
+        <section id="contact" className="scroll-mt-24 border-t border-hairline">
+          <div className="shell relative overflow-hidden py-20 text-center lg:py-32">
+            <div className="aurora" aria-hidden />
+            <Reveal>
+              <p className="label-xs relative text-primary">04 / Contact</p>
+              <h2 className="relative mx-auto mt-6 max-w-[16ch] text-[38px] leading-[1.02] font-extrabold tracking-[-0.04em] sm:text-[60px] lg:text-[76px]">
+                Let&apos;s build something that ships.
+              </h2>
+              <p className="relative mx-auto mt-6 max-w-[52ch] text-[17px] text-body-text">
+                Hiring, collaborating, or just curious how a drift alert becomes a retrained model?
+                Send a note — I reply to every genuine message.
+              </p>
+
+              <div className="relative mt-10 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setContactOpen(true)}
+                  className="btn-primary h-[52px] w-full sm:w-auto"
+                >
+                  <Mail className="size-4" strokeWidth={2} />
+                  Send a message
+                </button>
+                <a
+                  href={resumeAsset.url}
+                  download="Kushagra_Bhargava_ML_Resume.pdf"
+                  className="btn-ghost h-[52px] w-full sm:w-auto"
+                >
+                  <Download className="size-4" strokeWidth={1.5} />
+                  Download résumé
+                </a>
+              </div>
+
+              <div className="relative mt-8 flex justify-center">
+                <CopyEmail />
+              </div>
+            </Reveal>
+          </div>
+        </section>
       </main>
 
-      {/* FOOTER / CONTACT */}
-      <footer id="contact" className="bg-ink text-ink-foreground">
-        <div className="shell pt-24 pb-16">
-          <div className="flex flex-wrap justify-end gap-8">
-            {[
-              { label: "LinkedIn", href: "https://linkedin.com/in/kushagrabhargava651" },
-              { label: "GitHub", href: "https://github.com/kushagra651" },
-              { label: "Substack", href: "https://substack.com/@kushagrabhargava" },
-              { label: "Gmail", href: `mailto:${EMAIL}` },
-            ].map((s) => (
+      <footer className="border-t border-hairline">
+        <div className="shell grid gap-6 py-10 text-[13px] text-muted-foreground sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+          <div className="min-w-0">
+            <p className="text-foreground">Kushagra Bhargava</p>
+            <p className="mt-1">
+              <a
+                href={`tel:${PHONE.replace(/\s/g, "")}`}
+                className="transition-colors hover:text-foreground"
+              >
+                {PHONE}
+              </a>{" "}
+              · Bengaluru, India · Open to remote &amp; relocation
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-5">
+            {SOCIALS.map((s) => (
               <a
                 key={s.label}
                 href={s.href}
                 target="_blank"
                 rel="noreferrer"
-                className="text-[13px] font-medium text-ink-foreground transition-colors duration-200 hover:text-primary"
+                className="link-underline font-medium text-foreground transition-colors duration-200 hover:text-primary"
               >
                 {s.label}
               </a>
             ))}
           </div>
-
-          <h2 className="mt-20 text-[36px] leading-[1.05] font-bold tracking-[-0.03em] sm:text-[48px] lg:text-[64px]">
-            Ready to hire someone who ships?
-            <br />
-            Let&apos;s talk.
-          </h2>
-
-          <div className="mt-12 flex flex-wrap items-center gap-6">
-            <button
-              type="button"
-              onClick={() => setContactOpen(true)}
-              className="inline-flex h-[52px] w-full items-center justify-center bg-ink-foreground px-8 text-sm font-medium text-ink transition-colors duration-250 hover:bg-primary hover:text-primary-foreground active:scale-[0.98] sm:w-auto"
-            >
-              Send a Message →
-            </button>
-            <a
-              href={resumeAsset.url}
-              download="Kushagra_Bhargava_ML_Resume.pdf"
-              className="inline-flex h-[52px] w-full items-center justify-center gap-2 border border-ink-border px-8 text-sm font-medium text-ink-foreground transition-colors duration-200 hover:border-ink-foreground active:scale-[0.98] sm:w-auto"
-            >
-              <Download className="size-4" strokeWidth={1.5} />
-              Download Resume
-            </a>
-
-            <span className="inline-flex items-center gap-2.5 text-[13px] font-medium text-ink-foreground">
-              <AvailabilityDot />
-              Available for Internships &amp; PPO
-            </span>
-          </div>
-
-          <div className="mt-24 grid gap-4 border-t border-ink-border pt-8 text-[13px] text-ink-muted md:grid-cols-3">
-            <p>
-              <a href={`tel:${PHONE.replace(/\s/g, "")}`} className="hover:text-ink-foreground">
-                {PHONE}
-              </a>{" "}
-              ·{" "}
-              <a href={`mailto:${EMAIL}`} className="hover:text-ink-foreground">
-                {EMAIL}
-              </a>
-            </p>
-            <p className="md:text-center">Bengaluru, India · Open to Remote &amp; Relocation</p>
-            <p className="md:text-right">© 2025 Kushagra Bhargava</p>
-          </div>
         </div>
       </footer>
+
+      {/* Mobile sticky CTA */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-hairline bg-background/90 p-3 backdrop-blur-xl md:hidden">
+        <button
+          type="button"
+          onClick={() => setContactOpen(true)}
+          className="btn-primary h-12 w-full"
+        >
+          <Mail className="size-4" strokeWidth={2} />
+          Get in touch
+        </button>
+      </div>
+      <div className="h-[76px] md:hidden" aria-hidden />
 
       <ContactDialog open={contactOpen} onClose={() => setContactOpen(false)} email={EMAIL} />
     </div>

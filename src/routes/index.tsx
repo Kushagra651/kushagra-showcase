@@ -6,6 +6,7 @@ import resumeAsset from "@/assets/resume.pdf.asset.json";
 import { SiteNav } from "@/components/site-nav";
 import { Reveal } from "@/components/reveal";
 import { ContactDialog } from "@/components/contact-dialog";
+import { SpotlightCard } from "@/components/spotlight-card";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -199,7 +200,7 @@ function SectionHead({
         <p className="label-xs text-primary">
           {index} / {label}
         </p>
-        <h2 className="mt-4 text-[32px] leading-[1.05] font-bold tracking-[-0.03em] sm:text-[44px]">
+        <h2 className="display-2 mt-4 text-balance">
           {title}
         </h2>
       </div>
@@ -223,6 +224,7 @@ function Index() {
 
   return (
     <div id="top" className="bg-background text-foreground">
+      <div className="grain" aria-hidden />
       <SiteNav />
 
       <main>
@@ -243,7 +245,7 @@ function Index() {
                 </span>
               </div>
 
-              <h1 className="mt-7 text-[46px] leading-[0.95] font-extrabold tracking-[-0.045em] sm:text-[72px] lg:text-[86px]">
+              <h1 className="display-1 mt-7">
                 <span className="kb-rise block" style={{ animationDelay: "100ms" }}>
                   Kushagra
                 </span>
@@ -325,7 +327,7 @@ function Index() {
           </div>
 
           {/* STAT STRIP */}
-          <div className="shell relative mt-16 lg:mt-24">
+          <div className="shell relative mt-12 lg:mt-20">
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline sm:grid-cols-4">
               {STATS.map((s) => (
                 <div key={s.label} className="bg-background px-5 py-6">
@@ -374,7 +376,7 @@ function Index() {
                   delay={i * 70}
                   className={i === 0 ? "md:col-span-2" : ""}
                 >
-                  <div className="card-surface flex h-full flex-col p-6 sm:p-8">
+                  <SpotlightCard className="flex h-full flex-col p-6 sm:p-8">
                     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
                       <p className="label-xs min-w-0 text-primary">{p.category}</p>
                       <span className="shrink-0 font-mono text-[11px] text-muted-foreground">
@@ -423,7 +425,8 @@ function Index() {
                         </a>
                       )}
                     </div>
-                  </div>
+                  </SpotlightCard>
+
                 </Reveal>
               ))}
             </div>
@@ -553,7 +556,7 @@ function Index() {
             <div className="aurora" aria-hidden />
             <Reveal>
               <p className="label-xs relative text-primary">04 / Contact</p>
-              <h2 className="relative mx-auto mt-6 max-w-[16ch] text-[38px] leading-[1.02] font-extrabold tracking-[-0.04em] sm:text-[60px] lg:text-[76px]">
+              <h2 className="display-1 relative mx-auto mt-6 max-w-[16ch] text-balance">
                 Let&apos;s build something that ships.
               </h2>
               <p className="relative mx-auto mt-6 max-w-[52ch] text-[17px] text-body-text">

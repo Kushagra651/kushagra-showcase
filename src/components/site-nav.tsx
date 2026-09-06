@@ -10,12 +10,35 @@ const LINKS = [
 export function SiteNav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [active, setActive] = useState<string>("");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const ids = ["work", "writing", "about"];
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(`#${e.target.id}`);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
   }, []);
 
   useEffect(() => {
@@ -30,17 +53,17 @@ export function SiteNav() {
       <header className="fixed inset-x-0 top-0 z-50 pt-3 sm:pt-5">
         <div className="shell">
           <div
-            className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-full border px-4 py-2.5 transition-all duration-300 sm:px-5 ${
+            className={`relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 overflow-hidden rounded-full border px-4 py-2.5 transition-all duration-500 sm:px-5 ${
               scrolled
-                ? "border-hairline bg-background/80 shadow-tile-hover backdrop-blur-xl"
+                ? "border-hairline bg-background/70 shadow-tile-hover backdrop-blur-xl"
                 : "border-transparent bg-transparent"
             }`}
           >
             <a
               href="#top"
-              className="flex min-w-0 items-center gap-2.5 text-[15px] font-bold tracking-tight text-foreground"
+              className="group flex min-w-0 items-center gap-2.5 text-[15px] font-bold tracking-tight text-foreground"
             >
-              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary font-mono text-[12px] font-bold text-primary-foreground">
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary font-mono text-[12px] font-bold text-primary-foreground transition-transform duration-300 group-hover:rotate-[-8deg] group-hover:scale-105">
                 KB
               </span>
               <span className="truncate">Kushagra Bhargava</span>
@@ -52,7 +75,10 @@ export function SiteNav() {
                   <a
                     key={l.label}
                     href={l.href}
-                    className="link-underline text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground"
+                    aria-current={active === l.href ? "true" : undefined}
+                    className={`link-underline text-sm font-medium transition-colors duration-200 hover:text-foreground ${
+                      active === l.href ? "text-foreground" : "text-muted-foreground"
+                    }`}
                   >
                     {l.label}
                   </a>
@@ -60,7 +86,7 @@ export function SiteNav() {
               </nav>
               <a
                 href="#contact"
-                className="hidden h-10 items-center rounded-full bg-primary px-5 text-[13px] font-semibold text-primary-foreground transition-colors duration-200 hover:bg-primary-hover md:inline-flex"
+                className="hidden h-10 items-center rounded-full bg-primary px-5 text-[13px] font-semibold text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary-hover md:inline-flex"
               >
                 Let&apos;s talk
               </a>
@@ -74,9 +100,16 @@ export function SiteNav() {
                 <Menu className="size-5" strokeWidth={1.5} />
               </button>
             </div>
+
+            <span
+              aria-hidden
+              className="progress-rail"
+              style={{ transform: `scaleX(${progress})`, opacity: scrolled ? 1 : 0 }}
+            />
           </div>
         </div>
       </header>
+
 
       {open && (
         <div

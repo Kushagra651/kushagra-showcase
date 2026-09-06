@@ -272,20 +272,107 @@
 
 @utility card-surface {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   border-radius: var(--radius-2xl);
   border: 1px solid var(--hairline);
   background:
     linear-gradient(180deg, oklch(1 0 0 / 4%), oklch(1 0 0 / 1%));
   transition:
-    transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 350ms ease,
-    box-shadow 350ms ease;
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 450ms ease,
+    box-shadow 450ms ease;
 }
 .card-surface:hover {
-  transform: translateY(-4px);
-  border-color: oklch(0.735 0.163 47 / 45%);
+  transform: translateY(-5px);
+  border-color: oklch(0.735 0.163 47 / 40%);
   box-shadow: var(--shadow-tile-hover);
 }
+
+/* Cursor-following highlight, driven by --mx/--my from JS */
+@utility spotlight {
+  --mx: 50%;
+  --my: 0%;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 450ms ease;
+  background: radial-gradient(
+    340px circle at var(--mx) var(--my),
+    oklch(0.735 0.163 47 / 12%),
+    transparent 70%
+  );
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Fine grain overlay for depth */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
+}
+
+.rule-fade {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    oklch(1 0 0 / 16%) 20%,
+    oklch(1 0 0 / 16%) 80%,
+    transparent
+  );
+}
+
+@utility display-1 {
+  font-size: clamp(2.9rem, 9vw, 5.6rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+}
+
+@utility display-2 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+
+/* Scroll progress bar */
+.progress-rail {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--primary), oklch(0.85 0.13 70));
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--background);
+  border-radius: 999px;
+  background: oklch(1 0 0 / 18%);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.735 0.163 47 / 65%);
+}
+
 
 /* Animations */
 @keyframes kb-rise {

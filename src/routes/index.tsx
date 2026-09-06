@@ -327,7 +327,7 @@ function Index() {
           </div>
 
           {/* STAT STRIP */}
-          <div className="shell relative mt-16 lg:mt-24">
+          <div className="shell relative mt-12 lg:mt-20">
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline sm:grid-cols-4">
               {STATS.map((s) => (
                 <div key={s.label} className="bg-background px-5 py-6">

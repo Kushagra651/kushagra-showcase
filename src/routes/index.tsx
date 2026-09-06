@@ -423,7 +423,8 @@ function Index() {
                         </a>
                       )}
                     </div>
-                  </div>
+                  </SpotlightCard>
+
                 </Reveal>
               ))}
             </div>

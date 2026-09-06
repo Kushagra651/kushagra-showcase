@@ -374,7 +374,7 @@ function Index() {
                   delay={i * 70}
                   className={i === 0 ? "md:col-span-2" : ""}
                 >
-                  <div className="card-surface flex h-full flex-col p-6 sm:p-8">
+                  <SpotlightCard className="flex h-full flex-col p-6 sm:p-8">
                     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
                       <p className="label-xs min-w-0 text-primary">{p.category}</p>
                       <span className="shrink-0 font-mono text-[11px] text-muted-foreground">

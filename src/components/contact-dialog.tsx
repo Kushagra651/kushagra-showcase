@@ -77,7 +77,7 @@ export function ContactDialog({
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           rows={6}
-          placeholder="Hi Kushagra, we're hiring an ML engineer…"
+          placeholder="Hi Kushagra, we'd love to collaborate / we're hiring for an AI/ML role…"
           className="mt-3 w-full resize-none rounded-xl border border-hairline bg-background p-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
         />
 

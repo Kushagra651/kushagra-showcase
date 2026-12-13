@@ -77,10 +77,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Kushagra Bhargava — ML & MLOps Engineer" },
+      { title: "Kushagra Bhargava — AI, ML, MLOps & Agentic Systems Engineer" },
       {
         name: "description",
-        content: "ML/MLOps engineer in Bengaluru building models that ship.",
+        content:
+          "AI, ML & MLOps engineer in Bengaluru building agentic systems, RAG pipelines, and self-healing ML infrastructure. Open to collaborations, internships, full-time roles & research.",
       },
       { name: "author", content: "Kushagra Bhargava" },
       { property: "og:type", content: "website" },

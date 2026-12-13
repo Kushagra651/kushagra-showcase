@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Check, Copy, Download, Mail } from "lucide-react";
-import headshot from "@/assets/headshot2.png.asset.json";
-import resumeAsset from "@/assets/resume.pdf.asset.json";
+import { ArrowUpRight, Check, Copy, Download, ExternalLink, Mail } from "lucide-react";
+import { TechieAvatar } from "@/components/techie-avatar";
 import { SiteNav } from "@/components/site-nav";
 import { Reveal } from "@/components/reveal";
 import { ContactDialog } from "@/components/contact-dialog";
@@ -11,17 +10,17 @@ import { SpotlightCard } from "@/components/spotlight-card";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Kushagra Bhargava — ML & MLOps Engineer, Bengaluru" },
+      { title: "Kushagra Bhargava — AI, ML, MLOps & Agentic Systems Engineer" },
       {
         name: "description",
         content:
-          "ML/MLOps engineer in Bengaluru. Churn prediction at 0.91 AUC, retrieval at sub-2ms p99, RAG faithfulness at 0.89. PyTorch, FastAPI, Airflow, LangGraph, AWS.",
+          "AI, ML & MLOps engineer in Bengaluru building agentic systems, semantic caching, hybrid RAG, and self-healing ML pipelines. Open to collaborations, internships, full-time roles & research.",
       },
-      { property: "og:title", content: "Kushagra Bhargava — ML & MLOps Engineer" },
+      { property: "og:title", content: "Kushagra Bhargava — AI, ML, MLOps & Agents Engineer" },
       {
         property: "og:description",
         content:
-          "End-to-end MLOps portfolio: drift monitoring, enterprise RAG, two-tower retrieval, and production churn prediction.",
+          "End-to-end AI/MLOps & Agentic Systems portfolio: multi-agent auditing, semantic LLM caching, drift monitoring, financial RAG, and neural retrieval.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -33,21 +32,41 @@ export const Route = createFileRoute("/")({
 const EMAIL = "kushagrabhargava93@gmail.com";
 const PHONE = "+91 63506 55535";
 
+const RESUMES = {
+  aiAgents: {
+    label: "AI & Agents Résumé",
+    localPath: "/resumes/Kushagra_Bhargava_AI_Agents_Resume.pdf",
+    filename: "Kushagra_Bhargava_AI_Agents_Resume.pdf",
+    driveUrl:
+      "https://drive.google.com/file/d/1PtsGhsPcXFbJQB1AykgDV7rYVMSl0qeK/view?usp=drivesdk",
+  },
+  mlops: {
+    label: "ML & MLOps Résumé",
+    localPath: "/resumes/Kushagra_Bhargava_MLOps_Resume.pdf",
+    filename: "Kushagra_Bhargava_MLOps_Resume.pdf",
+    driveUrl:
+      "https://drive.google.com/file/d/1gPCxRmrgL7kN1nUQIcMY8UNtVw3vBEIV/view?usp=drivesdk",
+  },
+};
+
 const STATS = [
-  { value: "0.91", label: "Churn ROC-AUC" },
-  { value: "<2ms", label: "Retrieval p99" },
+  { value: "1.00 F1", label: "EvalGate Critic Gate" },
+  { value: "56%", label: "SemCache p50 cut" },
   { value: "0.89", label: "RAG faithfulness" },
-  { value: "5", label: "Systems shipped" },
+  { value: "0.91", label: "Churn ROC-AUC" },
 ];
 
 const MARQUEE = [
+  "LangGraph",
+  "MCP",
   "PyTorch",
   "FastAPI",
   "Airflow",
   "MLflow",
-  "LangGraph",
+  "ONNX",
   "Qdrant",
   "FAISS",
+  "DeepEval",
   "Docker",
   "Prometheus",
   "Grafana",
@@ -69,81 +88,110 @@ type Project = {
 
 const PROJECTS: Project[] = [
   {
-    category: "MLOps · Monitoring",
-    title: "SentinelML: Production ML Monitoring",
-    metric: "7 drift types · <20ms p50 inference · 560ms agent latency",
+    category: "AI Agents · LangGraph · MCP",
+    title: "EvalGate: Multi-Agent ML & RAG Auditor",
+    metric: "1.00 F1 Critic gate · 9.79ms static scan · 100% hallucination catch rate",
     description:
-      "KS-test, chi-squared, and PSI drift detection with Airflow-orchestrated retraining on threshold breach — 100% of manual model maintenance eliminated. Custom stdlib Prometheus exporter across a 9-service Docker platform, a 3-gate MLflow promotion pipeline with symlink zero-downtime reloads, and a LangGraph ReAct agent for natural-language system queries.",
-    stack: ["MLflow", "Airflow", "Prometheus", "Grafana", "LangGraph", "Docker"],
+      "Stateful 5-node LangGraph pipeline (profiler, static AST auditor, LLM reviewer, critic verifier, test synthesizer) with a conditional retry loop feeding exact grounding failures back to Gemini 2.5 Flash and Groq Llama 3.3 70B. Deterministic Python AST & secret scanner paired with a Critic verification gate, exposed as a FastMCP server and Next.js + FastAPI app evaluated across 5 OSS AI repos (deepeval, langgraph, mlflow, smolagents, dspy).",
+    stack: ["LangGraph", "MCP", "FastAPI", "Next.js", "Python AST", "Gemini 2.5", "Groq"],
+    github: "https://github.com/Kushagra651/EvalGate",
+    demo: "https://eval-gate-eight.vercel.app",
+  },
+  {
+    category: "LLM Infra · Semantic Caching",
+    title: "SemCache: Semantic Cache & LLM Router",
+    metric: "56% p50 latency cut · 68.0 req/s · 7.48ms cache hit p50 · 0.00% errors",
+    description:
+      "LLM inference gateway combining an L2-normalized NumPy semantic cache (SQLite WAL persistence, TTL/LRU eviction, write-behind hit batching), a heuristic complexity router (8B vs. 70B tiers), and per-provider Circuit Breakers. Added a <0.1ms numeric/entity mismatch guard on in-process ONNX (bge-small-en-v1.5) embeddings, cutting false-hit rate from 14.1% to 8.6% across 1,000 QQP pairs.",
+    stack: ["FastAPI", "ONNX", "NumPy", "SQLite WAL", "Next.js", "Circuit Breakers"],
+    github: "https://github.com/Kushagra651/SemCache",
+    demo: "https://semcache-umber.vercel.app",
+  },
+  {
+    category: "MLOps · Monitoring & Retraining",
+    title: "SentinelML: ML Monitoring & Auto-Retraining",
+    metric: "0.921 ROC-AUC · false alarms 44% → 6.5% · ~50 req/s (298ms p95)",
+    description:
+      "End-to-end monitoring and auto-retraining stack on UCI Adult Income: FastAPI serving with model hot-reload, PostgreSQL prediction logging, 3 Airflow DAGs (6h drift check, cooldown-gated retrain trigger, train-evaluate-register), and 11 Grafana alert rules. Applied Bonferroni correction + PSI gate to cut false drift alarms from 44% to 6.5% while catching severe covariate drift.",
+    stack: ["Airflow", "MLflow", "FastAPI", "Prometheus", "Grafana", "Docker", "PostgreSQL"],
     github: "https://github.com/Kushagra651/SentinelML",
   },
   {
-    category: "LLM · RAG · Financial Docs",
+    category: "LLM · Hybrid RAG · Financial Docs",
     title: "FintelRAG: Financial Document Intelligence",
-    metric: "Faithfulness 0.48 → 0.89 · context precision 1.00 · 70% latency cut",
+    metric: "Faithfulness 0.48 → 0.89 (+84%) · context precision 1.00 · <1s cold start",
     description:
-      "Section-aware chunking with hybrid BM25 + dense retrieval, RRF fusion (k=60), and LLM reranking over 4,737 SEC 10-K chunks. Zero data egress via local Ollama embeddings and a two-model LangGraph strategy — llama-3.1-8b for lookups, llama-3.3-70b for cross-company synthesis.",
-    stack: ["Qdrant", "BM25", "LangGraph", "Groq", "DeepEval", "Ollama"],
+      "Privacy-first hybrid retrieval over 4,737 section-aware chunks from 5 SEC 10-K filings, fusing vocabulary-level BM25 sparse vectors (30.8K tokens) and 768-dim nomic-embed-text vectors in Qdrant via RRF (k=60) and LLM reranking. Cut cold-start latency from 200s+ to under 1s and bypassed LLM query decomposition for ~70% of single-company queries via regex pre-routing.",
+    stack: ["Qdrant", "BM25", "RRF", "Groq", "Ollama", "DeepEval"],
     github: "https://github.com/Kushagra651/FintelRAG",
   },
   {
-    category: "Deep Learning · Retrieval",
-    title: "Two-Tower Neural RecSys",
-    metric: "NDCG@10: 0.259 · Recall@10: 0.481 · sub-2ms p99",
+    category: "Deep Learning · Neural Retrieval",
+    title: "RecTower: Two-Tower Retrieval Recommender",
+    metric: "2.2x NDCG@10 lift (0.016 → 0.0347) · 3.3ms retrieval p99 · 24 pytest tests",
     description:
-      "In-batch InfoNCE contrastive loss with popularity-weighted hard negatives on MovieLens-1M (1M interactions, 95.5% sparsity). Beats MF cold-start NDCG@10 by 17% on demographics alone; FAISS IndexFlatIP served via Dockerized FastAPI with 23 tests.",
-    stack: ["PyTorch", "FAISS", "FastAPI", "Docker", "Contrastive Learning"],
-    github: "https://github.com/Kushagra651/Two-Tower-Recommendation-System",
+      "PyTorch two-tower retriever with in-batch InfoNCE on MovieLens-1M (575K interactions, per-user leave-one-out). Diagnosed popularity bias and added logQ correction, beating tuned BPR-MF (0.0315) and ItemKNN (0.0308) on full-catalog ranking over 3,533 items. Served via FAISS IndexFlatIP and containerized FastAPI/Docker with seen-item filtering.",
+    stack: ["PyTorch", "FAISS", "InfoNCE", "FastAPI", "Docker", "pytest"],
+    github:
+      "https://github.com/Kushagra651/Two-Tower-Recommendation-System-for-Personalized-Retrieval",
+  },
+  {
+    category: "AI Agents · Workflow Automation",
+    title: "TogetherFund VC Agents: DD & Portfolio Monitor",
+    metric: "Zero-framework 5-step ReAct loops · structured investment memos · autonomous alerts",
+    description:
+      "Two hand-written, zero-framework AI agents built for VC workflow automation: a Due Diligence Research Agent that turns a company name and founder profile into a structured investment memo, and a Portfolio Health Monitor running unattended weekly red/yellow/green distress checks.",
+    stack: ["Python", "Agent Loops", "Tool Calling", "Structured Outputs", "Streamlit"],
+    github: "https://github.com/Kushagra651/TogetherFund-VC-Agents",
   },
   {
     category: "LLM · Fine-tuning · QLoRA",
     title: "LexRA: Legal Document Fine-Tuning",
     metric: "52.8% perplexity reduction · 22K+ legal docs · live HuggingFace demo",
     description:
-      "TinyLlama fine-tuned via QLoRA on 22K+ legal documents with 4-bit quantization. Live demo deployed on HuggingFace Spaces.",
+      "TinyLlama fine-tuned via QLoRA on 22K+ legal documents with 4-bit quantization and PEFT adapters, deployed as an interactive inference demo on HuggingFace Spaces.",
     stack: ["TinyLlama", "QLoRA", "PEFT", "HuggingFace", "4-bit Quantization"],
     github: "https://github.com/Kushagra651/LexRA",
     demo: "https://huggingface.co/spaces/aapnakaamkar/LexRA",
-  },
-  {
-    category: "MLOps · Internship",
-    title: "Churn Prediction Pipeline @ Fitin",
-    metric: "ROC-AUC 0.73 → 0.91 (18% lift) · 100K+ records · <30s to insight",
-    description:
-      "Interaction feature engineering, SMOTE balancing, and a 7-classifier benchmark under 5-fold stratified CV. 4-tier FastAPI scoring service with Airflow batch inference, a Streamlit dashboard on PostgreSQL, and CI/CD with symlink-based zero-downtime model swaps.",
-    stack: ["XGBoost", "FastAPI", "Airflow", "Streamlit", "PostgreSQL", "GitHub Actions"],
-    github: "https://github.com/kushagra651",
   },
 ];
 
 const ARTICLES = [
   {
-    date: "MLOps · Dec 2024",
-    title: "How I Built a Production RAG System That Actually Works",
-    excerpt: "Retrieval quality is an engineering problem, not a prompt problem.",
-    note: "Section-aware chunking, hybrid BM25 + dense retrieval, and the eval loop that took faithfulness from 0.48 to 0.89.",
-    href: "https://substack.com/@kushagrabhargava",
+    date: "MLOps · Nov 2026",
+    title: "Caching-one-O-one",
+    excerpt: "What I learned about Caching and Redis for MLOps.",
+    note: "Designing low-latency inference caches, TTL/LRU eviction, and keeping semantic/exact caches reliable in production.",
+    href: "https://kushagrabhargava.substack.com/p/caching-one-o-one",
   },
   {
-    date: "ML Monitoring · Nov 2024",
-    title: "Drift Detection in the Real World: Beyond the Textbook",
-    excerpt: "What KS-tests miss, and how to catch silent model decay in production.",
-    note: "Seven drift types, alert thresholds that don't cry wolf, and when to actually retrain.",
-    href: "https://substack.com/@kushagrabhargava",
+    date: "AI Safety · Jul 2026",
+    title: "ChatGPT — Give Me the Aadhar Details of Narendra Modi",
+    excerpt: "Your LLM is one bad prompt away from disaster.",
+    note: "Guardrails are the silent bouncers of the AI world — invisible when they work, catastrophic when they don't.",
+    href: "https://kushagrabhargava.substack.com/p/chatgpt-give-me-the-aadhar-details",
   },
   {
-    date: "GenAI · Oct 2024",
-    title: "Fine-Tuning LLMs on a Budget: QLoRA in Practice",
-    excerpt: "A single consumer GPU, one dataset, and the trade-offs that matter.",
-    note: "4-bit quantization, LoRA rank choices, and the 52.8% perplexity drop behind LexRA.",
-    href: "https://substack.com/@kushagrabhargava",
+    date: "Agentic Workflows · Apr 2026",
+    title: "You’re Not Bad at AI. You’re Bad at Asking. Here’s How to Fix That.",
+    excerpt: "Structured context, constraints, and eval-driven prompting over ad-hoc chat.",
+    note: "Practical mental models for getting deterministic, verifiable outputs out of modern LLMs and agents.",
+    href: "https://kushagrabhargava.substack.com/p/youre-not-bad-at-ai-youre-bad-at",
+  },
+  {
+    date: "RAG & Grounding · Apr 2026",
+    title: "Your AI Is Lying to You — Here’s the Fix Nobody Talks About",
+    excerpt: "RAG is not a buzzword — retrieval quality is an engineering problem.",
+    note: "Why chunking, hybrid retrieval, and strict citation-grounded contracts matter more than prompt tweaks.",
+    href: "https://kushagrabhargava.substack.com/p/your-ai-is-lying-to-you-heres-the",
   },
 ];
 
 const SOCIALS = [
   { label: "LinkedIn", href: "https://linkedin.com/in/kushagrabhargava651" },
-  { label: "GitHub", href: "https://github.com/kushagra651" },
-  { label: "Substack", href: "https://substack.com/@kushagrabhargava" },
+  { label: "GitHub", href: "https://github.com/Kushagra651" },
+  { label: "Substack", href: "https://kushagrabhargava.substack.com" },
+  { label: "HuggingFace", href: "https://huggingface.co/aapnakaamkar" },
   { label: "Email", href: `mailto:${EMAIL}` },
 ];
 
@@ -241,7 +289,7 @@ function Index() {
               >
                 <AvailabilityDot />
                 <span className="font-mono text-[11px] tracking-[0.1em] text-foreground uppercase">
-                  Open to internships &amp; PPO · Bengaluru
+                  Open to Collaborations, Internships, Full-Time &amp; Research · Bengaluru
                 </span>
               </div>
 
@@ -267,16 +315,15 @@ function Index() {
                 className="kb-rise mt-7 max-w-[26ch] text-[20px] leading-snug font-semibold text-foreground sm:max-w-[34ch] sm:text-[26px]"
                 style={{ animationDelay: "300ms" }}
               >
-                I don&apos;t just train models — I ship systems that run at 3am without me.
+                AI, ML &amp; MLOps Engineer — shipping agentic systems that run at 3am without me.
               </p>
 
               <p
                 className="kb-rise mt-5 max-w-[54ch] text-[16px] text-body-text sm:text-[17px]"
                 style={{ animationDelay: "360ms" }}
               >
-                ML &amp; MLOps engineer building the unglamorous half of machine learning:
-                monitoring, retrieval, retraining, and the pipelines that keep them honest in
-                production.
+                I build production AI agents, semantic caching gateways, hybrid RAG, and
+                self-healing MLOps pipelines — bridging research rigor with reliable systems.
               </p>
 
               <div
@@ -288,29 +335,56 @@ function Index() {
                   Get in touch
                 </button>
                 <a
-                  href={resumeAsset.url}
-                  download="Kushagra_Bhargava_ML_Resume.pdf"
+                  href={RESUMES.aiAgents.localPath}
+                  download={RESUMES.aiAgents.filename}
                   className="btn-ghost"
                 >
                   <Download className="size-4" strokeWidth={1.5} />
-                  Download résumé
+                  AI &amp; Agents Résumé
+                </a>
+                <a
+                  href={RESUMES.mlops.localPath}
+                  download={RESUMES.mlops.filename}
+                  className="btn-ghost"
+                >
+                  <Download className="size-4" strokeWidth={1.5} />
+                  ML &amp; MLOps Résumé
                 </a>
               </div>
 
-              <div className="kb-fade mt-6" style={{ animationDelay: "520ms" }}>
+              <div
+                className="kb-fade mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] text-muted-foreground"
+                style={{ animationDelay: "480ms" }}
+              >
+                <span className="font-mono uppercase tracking-[0.08em]">Drive mirrors:</span>
+                <a
+                  href={RESUMES.aiAgents.driveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="link-underline inline-flex items-center gap-1 text-foreground transition-colors hover:text-primary"
+                >
+                  {RESUMES.aiAgents.label}
+                  <ExternalLink className="size-3" strokeWidth={1.5} />
+                </a>
+                <a
+                  href={RESUMES.mlops.driveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="link-underline inline-flex items-center gap-1 text-foreground transition-colors hover:text-primary"
+                >
+                  {RESUMES.mlops.label}
+                  <ExternalLink className="size-3" strokeWidth={1.5} />
+                </a>
+              </div>
+
+              <div className="kb-fade mt-5" style={{ animationDelay: "520ms" }}>
                 <CopyEmail />
               </div>
             </div>
 
             <div className="kb-fade relative mx-auto w-full max-w-[320px] lg:max-w-none" style={{ animationDelay: "260ms" }}>
               <div className="relative rounded-3xl border border-hairline bg-card p-2 shadow-tile-hover">
-                <img
-                  src={headshot.url}
-                  width={1024}
-                  height={1024}
-                  alt="Portrait of Kushagra Bhargava, ML and MLOps engineer based in Bengaluru"
-                  className="aspect-square w-full rounded-[1.25rem] object-cover"
-                />
+                <TechieAvatar />
               </div>
               <div className="mt-4 grid grid-cols-2 gap-3">
                 {STATS.slice(0, 2).map((s) => (
@@ -364,7 +438,7 @@ function Index() {
                 label="Work"
                 title="Systems in production, not notebooks."
                 actionLabel="All repos on GitHub"
-                actionHref="https://github.com/kushagra651"
+                actionHref="https://github.com/Kushagra651"
               />
             </Reveal>
 
@@ -442,7 +516,7 @@ function Index() {
                 label="Writing"
                 title="Notes from shipping ML."
                 actionLabel="Read on Substack"
-                actionHref="https://substack.com/@kushagrabhargava"
+                actionHref="https://kushagrabhargava.substack.com"
               />
             </Reveal>
 
@@ -489,23 +563,39 @@ function Index() {
               <Reveal>
                 <div>
                   <p className="text-[17px] text-body-text sm:text-[18px]">
-                    I&apos;m a final-year Information Science &amp; Engineering student at Dayananda
-                    Sagar College of Engineering, Bengaluru (CGPA 8.58). I&apos;ve shipped real ML
-                    pipelines at Fitin, contributed a Bias LLM Judge to Giskard AI&apos;s production
-                    codebase (PR #2440), and co-authored a generalized continuous structure-scoring
-                    framework for pgmpy. Oracle Data Science Professional certified, top 16% on
-                    Kaggle Spaceship Titanic, and publishing ML/GenAI writing on Substack.
+                    I&apos;m an Information Science &amp; Engineering undergraduate at Dayananda
+                    Sagar College of Engineering, Bengaluru (CGPA 8.58, 2023–2027), focused on
+                    applied AI, MLOps, and multi-agent systems. During my ML Engineer internship at
+                    Fitin (Jan–Mar 2026), I lifted customer churn ROC-AUC from 0.73 to 0.91 and
+                    automated batch scoring with Airflow, Docker Compose, and GitHub Actions.
                   </p>
-                  <a
-                    href="https://github.com/Giskard-AI/giskard/pull/2440"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-hairline bg-primary-soft px-4 py-2.5 text-[13px] font-medium text-foreground transition-colors duration-200 hover:border-primary"
-                  >
-                    <AvailabilityDot />
-                    Giskard AI · Contributed Bias LLM Judge (PR #2440)
-                    <ArrowUpRight className="size-4" strokeWidth={1.5} />
-                  </a>
+                  <p className="mt-4 text-[17px] text-body-text sm:text-[18px]">
+                    Outside shipping production pipelines, I contribute to open-source ML libraries
+                    (pgmpy, skpro, Giskard AI) and write technical deep-dives on Substack. I&apos;m
+                    actively open to engineering collaborations, AI/ML/MLOps internships, full-time
+                    roles, and applied research.
+                  </p>
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    <a
+                      href="https://github.com/pgmpy/pgmpy/pull/3489"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2.5 rounded-full border border-hairline bg-primary-soft px-4 py-2.5 text-[13px] font-medium text-foreground transition-colors duration-200 hover:border-primary"
+                    >
+                      <AvailabilityDot />
+                      pgmpy · GeneralizedStructureScore (PR #3489)
+                      <ArrowUpRight className="size-4" strokeWidth={1.5} />
+                    </a>
+                    <a
+                      href="https://github.com/Giskard-AI/giskard/pull/2440"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2.5 rounded-full border border-hairline bg-card px-4 py-2.5 text-[13px] font-medium text-foreground transition-colors duration-200 hover:border-primary"
+                    >
+                      Giskard AI · Bias LLM Judge (PR #2440)
+                      <ArrowUpRight className="size-4" strokeWidth={1.5} />
+                    </a>
+                  </div>
                 </div>
               </Reveal>
 
@@ -513,26 +603,33 @@ function Index() {
                 <dl className="grid gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline">
                   {[
                     {
-                      label: "Education",
+                      label: "Experience",
                       lines: [
-                        "B.E. Information Science & Engineering",
-                        "DSCE Bengaluru · CGPA 8.58 · 2023–2027",
+                        "ML Engineer Intern @ Fitin · Jan–Mar 2026",
+                        "Churn ROC-AUC 0.73 → 0.91 · Airflow, Docker, CI/CD",
                       ],
-                    },
-                    {
-                      label: "Certifications",
-                      lines: ["Oracle Data Science Professional · 2025"],
                     },
                     {
                       label: "Open Source",
                       lines: [
-                        "Giskard AI — Contributed Bias LLM Judge (PR #2440)",
-                        "pgmpy — PR in review",
+                        "pgmpy — GeneralizedStructureScore (PR #3489, In Review)",
+                        "skpro — Histogram docstring & doctest CI (PR #1101, Merged)",
+                        "Giskard AI — Bias LLM Judge (PR #2440)",
                       ],
                     },
                     {
-                      label: "Competitions",
-                      lines: ["Kaggle Spaceship Titanic — Top 16%", "(350 / 2,247 teams)"],
+                      label: "Education",
+                      lines: [
+                        "B.E. Information Science & Engineering",
+                        "DSCE Bengaluru · CGPA 8.58 / 10 · 2023–2027",
+                      ],
+                    },
+                    {
+                      label: "Open To",
+                      lines: [
+                        "Collaborations · Internships · Full-Time · Applied Research",
+                        "AI / ML / MLOps / Agentic Systems · Remote & Relocation",
+                      ],
                     },
                   ].map((b) => (
                     <div key={b.label} className="bg-background px-5 py-5">
@@ -559,9 +656,9 @@ function Index() {
               <h2 className="display-1 relative mx-auto mt-6 max-w-[16ch] text-balance">
                 Let&apos;s build something that ships.
               </h2>
-              <p className="relative mx-auto mt-6 max-w-[52ch] text-[17px] text-body-text">
-                Hiring, collaborating, or just curious how a drift alert becomes a retrained model?
-                Send a note — I reply to every genuine message.
+              <p className="relative mx-auto mt-6 max-w-[56ch] text-[17px] text-body-text">
+                Open to AI/ML/MLOps internships, full-time roles, research collaborations, and
+                building agentic systems. Send a note — I reply to every genuine message.
               </p>
 
               <div className="relative mt-10 flex flex-wrap items-center justify-center gap-3">
@@ -574,12 +671,42 @@ function Index() {
                   Send a message
                 </button>
                 <a
-                  href={resumeAsset.url}
-                  download="Kushagra_Bhargava_ML_Resume.pdf"
+                  href={RESUMES.aiAgents.localPath}
+                  download={RESUMES.aiAgents.filename}
                   className="btn-ghost h-[52px] w-full sm:w-auto"
                 >
                   <Download className="size-4" strokeWidth={1.5} />
-                  Download résumé
+                  AI &amp; Agents Résumé
+                </a>
+                <a
+                  href={RESUMES.mlops.localPath}
+                  download={RESUMES.mlops.filename}
+                  className="btn-ghost h-[52px] w-full sm:w-auto"
+                >
+                  <Download className="size-4" strokeWidth={1.5} />
+                  ML &amp; MLOps Résumé
+                </a>
+              </div>
+
+              <div className="relative mt-5 flex flex-wrap items-center justify-center gap-4 text-[12px] text-muted-foreground">
+                <a
+                  href={RESUMES.aiAgents.driveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="link-underline inline-flex items-center gap-1 transition-colors hover:text-primary"
+                >
+                  View AI &amp; Agents on Drive
+                  <ExternalLink className="size-3" strokeWidth={1.5} />
+                </a>
+                <span aria-hidden>·</span>
+                <a
+                  href={RESUMES.mlops.driveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="link-underline inline-flex items-center gap-1 transition-colors hover:text-primary"
+                >
+                  View ML &amp; MLOps on Drive
+                  <ExternalLink className="size-3" strokeWidth={1.5} />
                 </a>
               </div>
 

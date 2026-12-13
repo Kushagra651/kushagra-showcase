@@ -133,13 +133,14 @@
   html {
     -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     line-height: 1.65;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   ::selection {
     background: var(--primary);
@@ -334,8 +335,8 @@
 }
 
 @utility display-1 {
-  font-size: clamp(2.9rem, 9vw, 5.6rem);
-  line-height: 0.92;
+  font-size: clamp(2.4rem, 8.5vw, 5.6rem);
+  line-height: 0.94;
   letter-spacing: -0.045em;
   font-weight: 800;
 }
@@ -436,6 +437,8 @@
   animation: kb-marquee 32s linear infinite;
 }
 .marquee-mask {
+  overflow: hidden;
+  max-width: 100%;
   mask-image: linear-gradient(
     to right,
     transparent,

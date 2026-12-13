@@ -53,7 +53,7 @@ export function SiteNav() {
       <header className="fixed inset-x-0 top-0 z-50 pt-3 sm:pt-5">
         <div className="shell">
           <div
-            className={`relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 overflow-hidden rounded-full border px-4 py-2.5 transition-all duration-500 sm:px-5 ${
+            className={`relative flex w-full items-center justify-between gap-3 overflow-hidden rounded-full border px-4 py-2.5 transition-all duration-500 sm:px-5 ${
               scrolled
                 ? "border-hairline bg-background/70 shadow-tile-hover backdrop-blur-xl"
                 : "border-transparent bg-transparent"
@@ -69,7 +69,7 @@ export function SiteNav() {
               <span className="truncate">Kushagra Bhargava</span>
             </a>
 
-            <div className="flex items-center gap-6">
+            <div className="flex shrink-0 items-center gap-4 sm:gap-6">
               <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
                 {LINKS.map((l) => (
                   <a
@@ -113,7 +113,7 @@ export function SiteNav() {
 
       {open && (
         <div
-          className="fixed inset-0 z-[100] h-screen w-screen bg-ink md:hidden"
+          className="fixed inset-0 z-[100] bg-ink md:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"

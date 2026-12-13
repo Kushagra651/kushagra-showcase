@@ -205,7 +205,7 @@ function CopyEmail() {
         setCopied(true);
         setTimeout(() => setCopied(false), 1500);
       }}
-      className="inline-flex items-center gap-2 rounded-full border border-hairline px-3.5 py-1.5 font-mono text-[12px] text-muted-foreground transition-colors duration-200 hover:border-primary hover:text-foreground active:scale-[0.98]"
+      className="inline-flex max-w-full items-center gap-2 rounded-full border border-hairline px-3.5 py-1.5 font-mono text-[12px] text-muted-foreground transition-colors duration-200 hover:border-primary hover:text-foreground active:scale-[0.98]"
       aria-label={`Copy email address ${EMAIL}`}
     >
       <span className="truncate">{EMAIL}</span>
@@ -271,7 +271,7 @@ function Index() {
   const [contactOpen, setContactOpen] = useState(false);
 
   return (
-    <div id="top" className="bg-background text-foreground">
+    <div id="top" className="max-w-full overflow-x-clip bg-background text-foreground">
       <div className="grain" aria-hidden />
       <SiteNav />
 
@@ -648,7 +648,7 @@ function Index() {
         </section>
 
         {/* CONTACT */}
-        <section id="contact" className="scroll-mt-24 border-t border-hairline">
+        <section id="contact" className="scroll-mt-24 overflow-hidden border-t border-hairline">
           <div className="shell relative overflow-hidden py-20 text-center lg:py-32">
             <div className="aurora" aria-hidden />
             <Reveal>
@@ -747,19 +747,6 @@ function Index() {
           </div>
         </div>
       </footer>
-
-      {/* Mobile sticky CTA */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-hairline bg-background/90 p-3 backdrop-blur-xl md:hidden">
-        <button
-          type="button"
-          onClick={() => setContactOpen(true)}
-          className="btn-primary h-12 w-full"
-        >
-          <Mail className="size-4" strokeWidth={2} />
-          Get in touch
-        </button>
-      </div>
-      <div className="h-[76px] md:hidden" aria-hidden />
 
       <ContactDialog open={contactOpen} onClose={() => setContactOpen(false)} email={EMAIL} />
     </div>

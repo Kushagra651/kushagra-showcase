@@ -1,24 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Interactive Three.js 3D techie avatar waving his hand.
+ * Interactive Three.js 3D Satoru Gojo character bust with Limitless / Six Eyes toggle.
  * Dynamically imports `three` inside `useEffect` so SSR/Nitro builds never touch WebGL/window.
  */
 export function TechieAvatar() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [ready, setReady] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const [waveBoostUntil, setWaveBoostUntil] = useState(0);
-  const hoveredRef = useRef(false);
-  const waveBoostRef = useRef(0);
+  const [sixEyes, setSixEyes] = useState(false);
+  const sixEyesRef = useRef(false);
 
   useEffect(() => {
-    hoveredRef.current = hovered;
-  }, [hovered]);
-
-  useEffect(() => {
-    waveBoostRef.current = waveBoostUntil;
-  }, [waveBoostUntil]);
+    sixEyesRef.current = sixEyes;
+  }, [sixEyes]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -26,7 +20,9 @@ export function TechieAvatar() {
 
     let disposed = false;
     let rafId = 0;
+    let isVisible = true;
     let resizeObserver: ResizeObserver | null = null;
+    let intersectionObserver: IntersectionObserver | null = null;
     const cleanupFns: Array<() => void> = [];
 
     void (async () => {
@@ -34,7 +30,7 @@ export function TechieAvatar() {
       if (disposed || !containerRef.current) return;
 
       const width = container.clientWidth || 340;
-      const height = container.clientHeight || 340;
+      const height = container.clientHeight || 360;
 
       let renderer: InstanceType<typeof THREE.WebGLRenderer>;
       try {
@@ -51,388 +47,373 @@ export function TechieAvatar() {
       renderer.setSize(width, height);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.12;
+      renderer.toneMappingExposure = 1.15;
+      renderer.domElement.style.display = "block";
+      renderer.domElement.style.width = "100%";
+      renderer.domElement.style.height = "100%";
       container.appendChild(renderer.domElement);
 
       const scene = new THREE.Scene();
 
-      const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
-      camera.position.set(0, 1.35, 4.4);
-      camera.lookAt(0, 1.05, 0);
+      const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 100);
+      camera.position.set(0, 1.28, 4.35);
+      camera.lookAt(0, 1.02, 0);
 
-      // Studio lighting matching the "Signal" charcoal + warm ember palette
-      const ambient = new THREE.AmbientLight(0xd8d8e8, 0.85);
+      // Lighting: cool Limitless cyan + warm portfolio ember rim + Hollow Purple core
+      const ambient = new THREE.AmbientLight(0xdbeafe, 0.88);
       scene.add(ambient);
 
-      const keyLight = new THREE.DirectionalLight(0xfff1e6, 1.7);
-      keyLight.position.set(2.8, 4.2, 3.6);
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.65);
+      keyLight.position.set(2.5, 4.2, 3.8);
       scene.add(keyLight);
 
-      const rimLight = new THREE.PointLight(0xe87338, 3.8, 10);
-      rimLight.position.set(-2.2, 2.4, -1.6);
-      scene.add(rimLight);
+      const cyanRim = new THREE.PointLight(0x38bdf8, 4.2, 10);
+      cyanRim.position.set(-2.3, 2.5, -1.6);
+      scene.add(cyanRim);
 
-      const screenGlow = new THREE.PointLight(0x5eead4, 1.4, 3.5);
-      screenGlow.position.set(-0.45, 0.82, 0.9);
-      scene.add(screenGlow);
+      const emberRim = new THREE.PointLight(0xe87338, 2.4, 9);
+      emberRim.position.set(2.4, 1.4, -1.8);
+      scene.add(emberRim);
+
+      const eyeGlowLight = new THREE.PointLight(0x38bdf8, 0, 2.2);
+      eyeGlowLight.position.set(0, 1.62, 0.75);
+      scene.add(eyeGlowLight);
+
+      const purpleLight = new THREE.PointLight(0xa855f7, 2.6, 4.5);
+      purpleLight.position.set(0.62, 1.15, 0.9);
+      scene.add(purpleLight);
 
       // Root character group
-      const avatar = new THREE.Group();
-      avatar.position.y = -0.15;
-      scene.add(avatar);
+      const root = new THREE.Group();
+      root.position.y = -0.18;
+      scene.add(root);
 
       // Materials
       const skinMat = new THREE.MeshStandardMaterial({
-        color: 0xe6b596,
-        roughness: 0.62,
-        metalness: 0.04,
+        color: 0xf3d2c1,
+        roughness: 0.56,
+        metalness: 0.03,
       });
       const hairMat = new THREE.MeshStandardMaterial({
-        color: 0x18181f,
-        roughness: 0.78,
+        color: 0xf1f5f9,
+        roughness: 0.48,
         metalness: 0.08,
+        emissive: 0xbae6fd,
+        emissiveIntensity: 0.08,
       });
-      const hoodieMat = new THREE.MeshStandardMaterial({
-        color: 0x262630,
+      const uniformMat = new THREE.MeshStandardMaterial({
+        color: 0x111524,
         roughness: 0.72,
-        metalness: 0.1,
+        metalness: 0.14,
       });
-      const accentMat = new THREE.MeshStandardMaterial({
-        color: 0xe87338,
-        roughness: 0.35,
-        metalness: 0.25,
-        emissive: 0xe87338,
-        emissiveIntensity: 0.28,
-      });
-      const darkMetalMat = new THREE.MeshStandardMaterial({
-        color: 0x141418,
-        roughness: 0.3,
-        metalness: 0.75,
-      });
-      const lensMat = new THREE.MeshStandardMaterial({
-        color: 0x88d4ff,
-        roughness: 0.1,
-        metalness: 0.2,
+      const blindfoldMat = new THREE.MeshStandardMaterial({
+        color: 0x090b10,
+        roughness: 0.82,
+        metalness: 0.08,
         transparent: true,
-        opacity: 0.28,
+        opacity: 1,
       });
-      const eyeMat = new THREE.MeshStandardMaterial({
-        color: 0x111116,
-        roughness: 0.2,
+      const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xfbbf24,
+        roughness: 0.25,
+        metalness: 0.85,
       });
-      const laptopBodyMat = new THREE.MeshStandardMaterial({
-        color: 0x3b3b48,
-        roughness: 0.28,
-        metalness: 0.8,
+      const eyeIrisMat = new THREE.MeshStandardMaterial({
+        color: 0x38bdf8,
+        emissive: 0x7dd3fc,
+        emissiveIntensity: 1.5,
+        roughness: 0.15,
       });
-      const laptopScreenMat = new THREE.MeshStandardMaterial({
-        color: 0x0f172a,
-        emissive: 0x38bdf8,
-        emissiveIntensity: 0.65,
-        roughness: 0.2,
+      const whiteMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      const darkLineMat = new THREE.MeshStandardMaterial({
+        color: 0x1e293b,
+        roughness: 0.4,
       });
 
-      // --- TORSO ---
+      // --- TORSO & JUJUTSU HIGH UNIFORM ---
       const torsoGroup = new THREE.Group();
-      torsoGroup.position.set(0, 0.75, 0);
-      avatar.add(torsoGroup);
+      torsoGroup.position.set(0, 0.72, 0);
+      root.add(torsoGroup);
 
       const torso = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.42, 0.48, 0.92, 24),
-        hoodieMat,
+        new THREE.CylinderGeometry(0.42, 0.48, 0.96, 28),
+        uniformMat,
       );
-      torso.scale.set(1.08, 1, 0.76);
+      torso.scale.set(1.12, 1, 0.72);
       torsoGroup.add(torso);
 
-      // Hoodie collar ring
-      const collar = new THREE.Mesh(
-        new THREE.TorusGeometry(0.3, 0.075, 14, 28),
-        hoodieMat,
+      // Shoulders
+      const shoulderGeo = new THREE.SphereGeometry(0.18, 18, 16);
+      const leftShoulder = new THREE.Mesh(shoulderGeo, uniformMat);
+      leftShoulder.position.set(-0.48, 0.36, 0);
+      const rightShoulder = new THREE.Mesh(shoulderGeo, uniformMat);
+      rightShoulder.position.set(0.48, 0.36, 0);
+      torsoGroup.add(leftShoulder, rightShoulder);
+
+      // High-necked standing collar (signature Gojo uniform)
+      const highCollar = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.24, 0.25, 0.28, 28, 1, true),
+        uniformMat,
       );
-      collar.rotation.x = Math.PI / 2 - 0.12;
-      collar.position.set(0, 0.44, 0.02);
-      torsoGroup.add(collar);
+      highCollar.material = uniformMat.clone();
+      highCollar.material.side = THREE.DoubleSide;
+      highCollar.position.set(0, 0.56, 0.01);
+      torsoGroup.add(highCollar);
 
-      // Ember chest badge
-      const badge = new THREE.Mesh(new THREE.OctahedronGeometry(0.065, 0), accentMat);
-      badge.position.set(0.18, 0.16, 0.34);
-      torsoGroup.add(badge);
+      // Collar rim + gold button
+      const collarRim = new THREE.Mesh(
+        new THREE.TorusGeometry(0.24, 0.025, 12, 28),
+        uniformMat,
+      );
+      collarRim.rotation.x = Math.PI / 2;
+      collarRim.position.set(0, 0.7, 0.01);
+      torsoGroup.add(collarRim);
 
-      // Hoodie strings
-      const stringGeo = new THREE.CylinderGeometry(0.014, 0.014, 0.24, 8);
-      const leftString = new THREE.Mesh(stringGeo, accentMat);
-      leftString.position.set(-0.08, 0.24, 0.34);
-      leftString.rotation.z = 0.06;
-      const rightString = new THREE.Mesh(stringGeo, accentMat);
-      rightString.position.set(0.08, 0.24, 0.34);
-      rightString.rotation.z = -0.06;
-      torsoGroup.add(leftString, rightString);
+      const button = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.02, 16), goldMat);
+      button.rotation.x = Math.PI / 2;
+      button.position.set(0.08, 0.46, 0.25);
+      torsoGroup.add(button);
+
+      // Left arm (relaxed at side)
+      const leftArm = new THREE.Mesh(
+        new THREE.CapsuleGeometry(0.11, 0.46, 8, 16),
+        uniformMat,
+      );
+      leftArm.position.set(-0.54, 0.08, 0.04);
+      leftArm.rotation.z = 0.14;
+      torsoGroup.add(leftArm);
+
+      // Right arm (raised toward Limitless / Hollow Purple orb)
+      const rightUpperArm = new THREE.Mesh(
+        new THREE.CapsuleGeometry(0.105, 0.34, 8, 16),
+        uniformMat,
+      );
+      rightUpperArm.position.set(0.54, 0.2, 0.16);
+      rightUpperArm.rotation.z = -0.35;
+      rightUpperArm.rotation.x = -0.55;
+      torsoGroup.add(rightUpperArm);
+
+      const rightForearm = new THREE.Mesh(
+        new THREE.CapsuleGeometry(0.095, 0.32, 8, 16),
+        uniformMat,
+      );
+      rightForearm.position.set(0.6, 0.36, 0.45);
+      rightForearm.rotation.z = 0.18;
+      rightForearm.rotation.x = -0.75;
+      torsoGroup.add(rightForearm);
+
+      const rightHand = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 14), skinMat);
+      rightHand.position.set(0.56, 0.48, 0.68);
+      torsoGroup.add(rightHand);
 
       // --- NECK & HEAD ---
-      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 0.2, 16), skinMat);
-      neck.position.set(0, 0.52, 0);
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.145, 0.22, 18), skinMat);
+      neck.position.set(0, 0.56, 0);
       torsoGroup.add(neck);
 
       const headGroup = new THREE.Group();
-      headGroup.position.set(0, 0.9, 0.02);
+      headGroup.position.set(0, 0.94, 0.02);
       torsoGroup.add(headGroup);
 
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 28), skinMat);
-      head.scale.set(0.96, 1.04, 0.94);
+      // Sculpted anime jawline/head
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.39, 32, 28), skinMat);
+      head.scale.set(0.92, 1.05, 0.9);
       headGroup.add(head);
 
+      const chin = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.24, 24), skinMat);
+      chin.rotation.x = Math.PI;
+      chin.position.set(0, -0.27, 0.06);
+      chin.scale.set(0.95, 0.85, 0.82);
+      headGroup.add(chin);
+
       // Ears
-      const earGeo = new THREE.SphereGeometry(0.085, 14, 14);
+      const earGeo = new THREE.SphereGeometry(0.075, 14, 14);
       const leftEar = new THREE.Mesh(earGeo, skinMat);
-      leftEar.position.set(-0.4, -0.02, 0);
+      leftEar.scale.set(0.6, 1.1, 0.8);
+      leftEar.position.set(-0.36, -0.02, -0.01);
       const rightEar = new THREE.Mesh(earGeo, skinMat);
-      rightEar.position.set(0.4, -0.02, 0);
+      rightEar.scale.set(0.6, 1.1, 0.8);
+      rightEar.position.set(0.36, -0.02, -0.01);
       headGroup.add(leftEar, rightEar);
 
-      // Stylized hair
-      const hairCap = new THREE.Mesh(
-        new THREE.SphereGeometry(0.435, 28, 22, 0, Math.PI * 2, 0, Math.PI * 0.56),
+      // Six Eyes (revealed when blindfold lifts)
+      const eyeScleraGeo = new THREE.SphereGeometry(0.062, 16, 16);
+      const leftSclera = new THREE.Mesh(eyeScleraGeo, whiteMat);
+      leftSclera.scale.set(1.15, 0.72, 0.5);
+      leftSclera.position.set(-0.13, 0.03, 0.315);
+
+      const rightSclera = new THREE.Mesh(eyeScleraGeo, whiteMat);
+      rightSclera.scale.set(1.15, 0.72, 0.5);
+      rightSclera.position.set(0.13, 0.03, 0.315);
+
+      const irisGeo = new THREE.SphereGeometry(0.038, 16, 16);
+      const leftIris = new THREE.Mesh(irisGeo, eyeIrisMat);
+      leftIris.scale.set(1, 1, 0.5);
+      leftIris.position.set(-0.13, 0.03, 0.338);
+
+      const rightIris = new THREE.Mesh(irisGeo, eyeIrisMat);
+      rightIris.scale.set(1, 1, 0.5);
+      rightIris.position.set(0.13, 0.03, 0.338);
+
+      const catchGeo = new THREE.SphereGeometry(0.013, 10, 10);
+      const leftCatch = new THREE.Mesh(catchGeo, whiteMat);
+      leftCatch.position.set(-0.118, 0.044, 0.355);
+      const rightCatch = new THREE.Mesh(catchGeo, whiteMat);
+      rightCatch.position.set(0.142, 0.044, 0.355);
+
+      headGroup.add(leftSclera, rightSclera, leftIris, rightIris, leftCatch, rightCatch);
+
+      // Signature smirk
+      const smirk = new THREE.Mesh(
+        new THREE.TorusGeometry(0.075, 0.012, 10, 20, Math.PI * 0.65),
+        darkLineMat,
+      );
+      smirk.position.set(0.01, -0.15, 0.33);
+      smirk.rotation.z = Math.PI * 1.15;
+      headGroup.add(smirk);
+
+      // Signature Black Blindfold
+      const blindfoldGroup = new THREE.Group();
+      const blindfoldBand = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.388, 0.388, 0.21, 32, 1, false),
+        blindfoldMat,
+      );
+      blindfoldBand.scale.set(0.95, 1, 0.94);
+      blindfoldBand.position.set(0, 0.055, 0.005);
+      blindfoldGroup.add(blindfoldBand);
+      headGroup.add(blindfoldGroup);
+
+      // --- GOJO SPIKY SNOW-WHITE HAIR ---
+      const hairGroup = new THREE.Group();
+      headGroup.add(hairGroup);
+
+      const hairBase = new THREE.Mesh(
+        new THREE.SphereGeometry(0.41, 28, 22, 0, Math.PI * 2, 0, Math.PI * 0.56),
         hairMat,
       );
-      hairCap.position.set(0, 0.04, -0.02);
-      hairCap.rotation.x = -0.22;
-      headGroup.add(hairCap);
+      hairBase.position.set(0, 0.06, -0.02);
+      hairBase.rotation.x = -0.18;
+      hairGroup.add(hairBase);
 
-      const hairTufts: Array<[number, number, number, number, number]> = [
-        [0, 0.38, 0.18, 0.17, 0.2],
-        [-0.18, 0.34, 0.16, 0.15, 0.4],
-        [0.18, 0.35, 0.15, 0.14, -0.35],
-        [-0.28, 0.22, 0.05, 0.13, 0.2],
-        [0.28, 0.22, 0.05, 0.13, -0.2],
+      // [x, y, z, radius, height, rotX, rotZ]
+      const spikes: Array<[number, number, number, number, number, number, number]> = [
+        [0, 0.48, 0.06, 0.14, 0.44, 0.15, 0],
+        [-0.14, 0.45, 0.1, 0.12, 0.4, 0.22, 0.34],
+        [0.14, 0.46, 0.1, 0.12, 0.42, 0.2, -0.32],
+        [-0.26, 0.38, 0.04, 0.11, 0.36, 0.08, 0.62],
+        [0.26, 0.38, 0.04, 0.11, 0.36, 0.08, -0.62],
+        [0, 0.44, -0.14, 0.14, 0.42, -0.35, 0.05],
+        [-0.18, 0.4, -0.15, 0.12, 0.38, -0.38, 0.42],
+        [0.18, 0.4, -0.15, 0.12, 0.38, -0.38, -0.42],
+        [-0.32, 0.25, -0.08, 0.1, 0.32, -0.12, 0.88],
+        [0.32, 0.25, -0.08, 0.1, 0.32, -0.12, -0.88],
+        [-0.08, 0.35, 0.24, 0.09, 0.28, 0.48, 0.22],
+        [0.09, 0.36, 0.24, 0.09, 0.3, 0.46, -0.2],
+        [0, 0.3, -0.32, 0.13, 0.34, -0.78, 0],
+        [-0.2, 0.24, -0.3, 0.11, 0.3, -0.72, 0.4],
+        [0.2, 0.24, -0.3, 0.11, 0.3, -0.72, -0.4],
       ];
-      hairTufts.forEach(([x, y, z, r, rz]) => {
-        const tuft = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 14), hairMat);
-        tuft.scale.set(1.2, 0.85, 1.1);
-        tuft.position.set(x, y, z);
-        tuft.rotation.z = rz;
-        headGroup.add(tuft);
+
+      spikes.forEach(([x, y, z, r, h, rx, rz]) => {
+        const spike = new THREE.Mesh(new THREE.ConeGeometry(r, h, 10), hairMat);
+        spike.position.set(x, y, z);
+        spike.rotation.set(rx, 0, rz);
+        hairGroup.add(spike);
       });
 
-      // Eyes (with blink support)
-      const eyeGeo = new THREE.SphereGeometry(0.042, 14, 14);
-      const leftEye = new THREE.Mesh(eyeGeo, eyeMat);
-      leftEye.position.set(-0.14, 0.03, 0.37);
-      const rightEye = new THREE.Mesh(eyeGeo, eyeMat);
-      rightEye.position.set(0.14, 0.03, 0.37);
-      headGroup.add(leftEye, rightEye);
+      // --- LIMITLESS: HOLLOW PURPLE + BLUE & RED ORBS ---
+      const limitlessGroup = new THREE.Group();
+      limitlessGroup.position.set(0.62, 1.32, 0.72);
+      root.add(limitlessGroup);
 
-      // Subtle eye catchlights
-      const glintMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-      const glintGeo = new THREE.SphereGeometry(0.013, 8, 8);
-      const leftGlint = new THREE.Mesh(glintGeo, glintMat);
-      leftGlint.position.set(-0.128, 0.045, 0.405);
-      const rightGlint = new THREE.Mesh(glintGeo, glintMat);
-      rightGlint.position.set(0.152, 0.045, 0.405);
-      headGroup.add(leftGlint, rightGlint);
-
-      // Eyebrows
-      const browGeo = new THREE.BoxGeometry(0.11, 0.025, 0.03);
-      const leftBrow = new THREE.Mesh(browGeo, hairMat);
-      leftBrow.position.set(-0.14, 0.13, 0.37);
-      leftBrow.rotation.z = 0.08;
-      const rightBrow = new THREE.Mesh(browGeo, hairMat);
-      rightBrow.position.set(0.14, 0.13, 0.37);
-      rightBrow.rotation.z = -0.08;
-      headGroup.add(leftBrow, rightBrow);
-
-      // Smile
-      const smile = new THREE.Mesh(
-        new THREE.TorusGeometry(0.09, 0.016, 10, 20, Math.PI * 0.78),
-        darkMetalMat,
+      const purpleCore = new THREE.Mesh(
+        new THREE.SphereGeometry(0.11, 24, 24),
+        new THREE.MeshBasicMaterial({ color: 0xe9d5ff }),
       );
-      smile.position.set(0, -0.1, 0.365);
-      smile.rotation.z = Math.PI * 1.11;
-      headGroup.add(smile);
-
-      // Techie Glasses
-      const glassesGroup = new THREE.Group();
-      glassesGroup.position.set(0, 0.03, 0.39);
-      headGroup.add(glassesGroup);
-
-      const frameGeo = new THREE.TorusGeometry(0.105, 0.016, 12, 28);
-      const leftFrame = new THREE.Mesh(frameGeo, darkMetalMat);
-      leftFrame.position.x = -0.14;
-      const rightFrame = new THREE.Mesh(frameGeo, darkMetalMat);
-      rightFrame.position.x = 0.14;
-      const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.018, 0.02), darkMetalMat);
-      const lensGeo = new THREE.CircleGeometry(0.098, 24);
-      const leftLens = new THREE.Mesh(lensGeo, lensMat);
-      leftLens.position.set(-0.14, 0, -0.002);
-      const rightLens = new THREE.Mesh(lensGeo, lensMat);
-      rightLens.position.set(0.14, 0, -0.002);
-      glassesGroup.add(leftFrame, rightFrame, bridge, leftLens, rightLens);
-
-      // Over-ear Headphones
-      const headband = new THREE.Mesh(
-        new THREE.TorusGeometry(0.45, 0.032, 12, 36, Math.PI * 1.06),
-        darkMetalMat,
-      );
-      headband.position.set(0, 0.03, 0);
-      headband.rotation.z = -0.09;
-      headGroup.add(headband);
-
-      const cupGeo = new THREE.CylinderGeometry(0.125, 0.125, 0.08, 22);
-      const ringGeo = new THREE.TorusGeometry(0.09, 0.012, 10, 24);
-      const leftCup = new THREE.Mesh(cupGeo, darkMetalMat);
-      leftCup.rotation.z = Math.PI / 2;
-      leftCup.position.set(-0.44, -0.01, 0);
-      const leftCupRing = new THREE.Mesh(ringGeo, accentMat);
-      leftCupRing.rotation.y = Math.PI / 2;
-      leftCupRing.position.set(-0.482, -0.01, 0);
-
-      const rightCup = new THREE.Mesh(cupGeo, darkMetalMat);
-      rightCup.rotation.z = Math.PI / 2;
-      rightCup.position.set(0.44, -0.01, 0);
-      const rightCupRing = new THREE.Mesh(ringGeo, accentMat);
-      rightCupRing.rotation.y = Math.PI / 2;
-      rightCupRing.position.set(0.482, -0.01, 0);
-
-      headGroup.add(leftCup, leftCupRing, rightCup, rightCupRing);
-
-      // --- LEFT ARM + MINI LAPTOP ---
-      const leftShoulder = new THREE.Group();
-      leftShoulder.position.set(-0.48, 0.34, 0.04);
-      torsoGroup.add(leftShoulder);
-
-      const leftUpperArm = new THREE.Mesh(
-        new THREE.CapsuleGeometry(0.095, 0.34, 8, 14),
-        hoodieMat,
-      );
-      leftUpperArm.position.set(-0.04, -0.2, 0.14);
-      leftUpperArm.rotation.set(-0.65, 0, -0.25);
-      leftShoulder.add(leftUpperArm);
-
-      const leftHand = new THREE.Mesh(new THREE.SphereGeometry(0.085, 14, 14), skinMat);
-      leftHand.position.set(-0.06, -0.34, 0.38);
-      leftShoulder.add(leftHand);
-
-      // Laptop resting on left hand / front
-      const laptopGroup = new THREE.Group();
-      laptopGroup.position.set(-0.34, 0.02, 0.52);
-      laptopGroup.rotation.set(0.18, 0.38, -0.05);
-      torsoGroup.add(laptopGroup);
-
-      const laptopBase = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.024, 0.32), laptopBodyMat);
-      laptopGroup.add(laptopBase);
-
-      const laptopLid = new THREE.Group();
-      laptopLid.position.set(0, 0.012, -0.15);
-      laptopLid.rotation.x = -0.32;
-      laptopGroup.add(laptopLid);
-
-      const lidBack = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.3, 0.018), laptopBodyMat);
-      lidBack.position.set(0, 0.15, 0);
-      const lidScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.43, 0.25), laptopScreenMat);
-      lidScreen.position.set(0, 0.15, 0.011);
-      laptopLid.add(lidBack, lidScreen);
-
-      // --- RIGHT ARM (WAVING!) ---
-      const rightShoulder = new THREE.Group();
-      rightShoulder.position.set(0.48, 0.34, 0.04);
-      torsoGroup.add(rightShoulder);
-
-      const rightUpperArm = new THREE.Mesh(
-        new THREE.CapsuleGeometry(0.095, 0.3, 8, 14),
-        hoodieMat,
-      );
-      rightUpperArm.position.set(0.18, 0.08, 0.04);
-      rightUpperArm.rotation.z = -1.1;
-      rightShoulder.add(rightUpperArm);
-
-      const rightElbow = new THREE.Group();
-      rightElbow.position.set(0.36, 0.18, 0.08);
-      rightShoulder.add(rightElbow);
-
-      const rightForearm = new THREE.Mesh(
-        new THREE.CapsuleGeometry(0.082, 0.28, 8, 14),
-        hoodieMat,
-      );
-      rightForearm.position.set(0.05, 0.2, 0.05);
-      rightForearm.rotation.set(-0.18, 0, -0.2);
-      rightElbow.add(rightForearm);
-
-      const rightWrist = new THREE.Group();
-      rightWrist.position.set(0.1, 0.39, 0.09);
-      rightElbow.add(rightWrist);
-
-      const palm = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.055), skinMat);
-      rightWrist.add(palm);
-
-      // Fingers & thumb
-      const fingerGeo = new THREE.CapsuleGeometry(0.016, 0.065, 6, 8);
-      [-0.048, -0.016, 0.016, 0.048].forEach((fx, idx) => {
-        const finger = new THREE.Mesh(fingerGeo, skinMat);
-        const hOffset = idx === 0 || idx === 3 ? 0.095 : 0.11;
-        finger.position.set(fx, hOffset, 0);
-        rightWrist.add(finger);
-      });
-      const thumb = new THREE.Mesh(new THREE.CapsuleGeometry(0.017, 0.05, 6, 8), skinMat);
-      thumb.position.set(-0.082, 0.02, 0.015);
-      thumb.rotation.z = 0.65;
-      rightWrist.add(thumb);
-
-      // Floating tech nodes (subtle AI/MLOps ambiance)
-      const floaters: Array<{
-        mesh: InstanceType<typeof THREE.Mesh>;
-        baseY: number;
-        speed: number;
-        phase: number;
-      }> = [];
-      const floaterSpecs: Array<[number, number, number, number]> = [
-        [-1.32, 1.95, -0.5, 0.08],
-        [1.38, 2.05, -0.4, 0.09],
-        [1.24, 0.55, 0.25, 0.065],
-        [-1.25, 0.45, 0.2, 0.06],
-      ];
-      floaterSpecs.forEach(([x, y, z, r], i) => {
-        const m = new THREE.Mesh(
-          new THREE.OctahedronGeometry(r, 0),
-          new THREE.MeshStandardMaterial({
-            color: i % 2 === 0 ? 0xe87338 : 0x5eead4,
-            wireframe: true,
-            emissive: i % 2 === 0 ? 0xe87338 : 0x5eead4,
-            emissiveIntensity: 0.45,
-          }),
-        );
-        m.position.set(x, y, z);
-        scene.add(m);
-        floaters.push({ mesh: m, baseY: y, speed: 1.1 + i * 0.25, phase: i * 1.4 });
-      });
-
-      // Subtle glowing base ring
-      const baseRing = new THREE.Mesh(
-        new THREE.RingGeometry(0.75, 0.82, 48),
+      const purpleAura = new THREE.Mesh(
+        new THREE.SphereGeometry(0.17, 24, 24),
         new THREE.MeshBasicMaterial({
-          color: 0xe87338,
+          color: 0xa855f7,
           transparent: true,
-          opacity: 0.3,
-          side: THREE.DoubleSide,
+          opacity: 0.45,
         }),
       );
-      baseRing.rotation.x = -Math.PI / 2;
-      baseRing.position.set(0, 0.15, 0);
-      scene.add(baseRing);
+      limitlessGroup.add(purpleCore, purpleAura);
 
-      // Pointer tracking
-      let targetMouseX = 0;
-      let targetMouseY = 0;
-      let currentMouseX = 0;
-      let currentMouseY = 0;
+      const blueOrb = new THREE.Mesh(
+        new THREE.SphereGeometry(0.055, 16, 16),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8 }),
+      );
+      const redOrb = new THREE.Mesh(
+        new THREE.SphereGeometry(0.055, 16, 16),
+        new THREE.MeshBasicMaterial({ color: 0xf43f5e }),
+      );
+      limitlessGroup.add(blueOrb, redOrb);
+
+      // --- INFINITY DOMAIN RINGS ---
+      const ringMat1 = new THREE.MeshBasicMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.38,
+      });
+      const ringMat2 = new THREE.MeshBasicMaterial({
+        color: 0xa855f7,
+        transparent: true,
+        opacity: 0.32,
+      });
+      const infinityRing1 = new THREE.Mesh(
+        new THREE.TorusGeometry(1.18, 0.01, 10, 64),
+        ringMat1,
+      );
+      infinityRing1.position.set(0, 1.25, -0.45);
+
+      const infinityRing2 = new THREE.Mesh(
+        new THREE.TorusGeometry(1.36, 0.008, 10, 64),
+        ringMat2,
+      );
+      infinityRing2.position.set(0, 1.25, -0.5);
+
+      root.add(infinityRing1, infinityRing2);
+
+      // --- CURSED ENERGY PARTICLES ---
+      const particleCount = 46;
+      const positions = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount; i++) {
+        const angle = (i / particleCount) * Math.PI * 2;
+        const radius = 0.8 + Math.random() * 0.9;
+        positions[i * 3] = Math.cos(angle) * radius;
+        positions[i * 3 + 1] = 0.2 + Math.random() * 2.2;
+        positions[i * 3 + 2] = Math.sin(angle) * radius * 0.6 - 0.1;
+      }
+      const particleGeo = new THREE.BufferGeometry();
+      particleGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      const particleMat = new THREE.PointsMaterial({
+        color: 0x7dd3fc,
+        size: 0.032,
+        transparent: true,
+        opacity: 0.72,
+      });
+      const particles = new THREE.Points(particleGeo, particleMat);
+      root.add(particles);
+
+      // Pointer tracking for responsive parallax
+      let targetX = 0;
+      let targetY = 0;
+      let currentX = 0;
+      let currentY = 0;
 
       const onPointerMove = (e: PointerEvent) => {
         const rect = container.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
-        targetMouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-        targetMouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+        targetX = Math.max(-1, Math.min(1, nx));
+        targetY = Math.max(-1, Math.min(1, ny));
       };
+
       const onPointerLeave = () => {
-        targetMouseX = 0;
-        targetMouseY = 0;
+        targetX = 0;
+        targetY = 0;
       };
 
       container.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -442,81 +423,114 @@ export function TechieAvatar() {
         container.removeEventListener("pointerleave", onPointerLeave);
       });
 
-      // Resize handling
-      resizeObserver = new ResizeObserver((entries) => {
-        const entry = entries[0];
-        if (!entry) return;
-        const w = Math.max(1, entry.contentRect.width);
-        const h = Math.max(1, entry.contentRect.height);
+      const handleResize = () => {
+        if (!containerRef.current || disposed) return;
+        const w = containerRef.current.clientWidth || 340;
+        const h = containerRef.current.clientHeight || 360;
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
-      });
-      resizeObserver.observe(container);
+      };
+
+      if (typeof ResizeObserver !== "undefined") {
+        resizeObserver = new ResizeObserver(handleResize);
+        resizeObserver.observe(container);
+      } else {
+        window.addEventListener("resize", handleResize);
+        cleanupFns.push(() => window.removeEventListener("resize", handleResize));
+      }
+
+      if (typeof IntersectionObserver !== "undefined") {
+        intersectionObserver = new IntersectionObserver(
+          (entries) => {
+            isVisible = entries[0]?.isIntersecting ?? true;
+          },
+          { threshold: 0.05 },
+        );
+        intersectionObserver.observe(container);
+      }
 
       const clock = new THREE.Clock();
-      setReady(true);
+      let blindfoldProgress = 0;
 
       const animate = () => {
         if (disposed) return;
         rafId = requestAnimationFrame(animate);
+        if (!isVisible || document.hidden) return;
 
         const t = clock.getElapsedTime();
-        const boostActive = hoveredRef.current || performance.now() < waveBoostRef.current;
 
-        currentMouseX += (targetMouseX - currentMouseX) * 0.08;
-        currentMouseY += (targetMouseY - currentMouseY) * 0.08;
+        // Smooth pointer damping
+        currentX += (targetX - currentX) * 0.08;
+        currentY += (targetY - currentY) * 0.08;
 
-        // Gentle breathing & idle sway
-        avatar.position.y = -0.15 + Math.sin(t * 2.0) * 0.025;
-        torsoGroup.rotation.y = currentMouseX * 0.22 + Math.sin(t * 1.1) * 0.04;
-        torsoGroup.rotation.x = currentMouseY * 0.06;
+        // Idle breathing + parallax
+        root.position.y = -0.18 + Math.sin(t * 1.8) * 0.025;
+        torsoGroup.rotation.y = currentX * 0.24 + Math.sin(t * 0.8) * 0.04;
+        torsoGroup.rotation.x = currentY * 0.08;
+        headGroup.rotation.y = currentX * 0.3;
+        headGroup.rotation.x = currentY * 0.16;
 
-        // Head follows cursor + slight friendly tilt
-        headGroup.rotation.y = currentMouseX * 0.34;
-        headGroup.rotation.x = currentMouseY * 0.18 + Math.sin(t * 1.6) * 0.03;
-        headGroup.rotation.z = -0.05 + Math.sin(t * 2.2) * 0.03;
+        // Smooth Six Eyes / Blindfold transition
+        const goal = sixEyesRef.current ? 1 : 0;
+        blindfoldProgress += (goal - blindfoldProgress) * 0.12;
+        blindfoldGroup.position.y = blindfoldProgress * 0.34;
+        blindfoldMat.opacity = Math.max(0, 1 - blindfoldProgress * 1.15);
+        blindfoldGroup.visible = blindfoldMat.opacity > 0.02;
+        eyeGlowLight.intensity = blindfoldProgress * 2.6;
+        eyeIrisMat.emissiveIntensity = 1.2 + blindfoldProgress * 1.6;
 
-        // Periodic natural blink
-        const blinkCycle = t % 4.2;
-        const blinkScale = blinkCycle > 4.02 ? 0.1 : 1;
-        leftEye.scale.y = blinkScale;
-        rightEye.scale.y = blinkScale;
+        // Hollow Purple + orbiting Blue/Red orbs
+        const orbitAngle = t * 2.4;
+        blueOrb.position.set(
+          Math.cos(orbitAngle) * 0.23,
+          Math.sin(orbitAngle * 1.3) * 0.1,
+          Math.sin(orbitAngle) * 0.23,
+        );
+        redOrb.position.set(
+          Math.cos(orbitAngle + Math.PI) * 0.23,
+          Math.sin(orbitAngle * 1.3 + Math.PI) * 0.1,
+          Math.sin(orbitAngle + Math.PI) * 0.23,
+        );
+        const pulse = 1 + Math.sin(t * 3.8) * 0.1;
+        purpleAura.scale.setScalar(pulse);
+        limitlessGroup.position.y = 1.32 + Math.sin(t * 2.1) * 0.035;
 
-        // Waving right arm!
-        const waveSpeed = boostActive ? 6.8 : 4.2;
-        const waveAmp = boostActive ? 0.42 : 0.32;
-        rightShoulder.rotation.z = 0.08 + Math.sin(t * waveSpeed) * 0.08;
-        rightElbow.rotation.z = Math.sin(t * waveSpeed) * waveAmp;
-        rightWrist.rotation.z = Math.sin(t * waveSpeed - 0.5) * 0.28;
+        // Infinity rings rotation
+        infinityRing1.rotation.z = t * 0.35;
+        infinityRing1.rotation.x = Math.sin(t * 0.6) * 0.22 + currentY * 0.2;
+        infinityRing1.rotation.y = currentX * 0.25;
 
-        // Floating geometric nodes
-        floaters.forEach((f) => {
-          f.mesh.position.y = f.baseY + Math.sin(t * f.speed + f.phase) * 0.09;
-          f.mesh.rotation.x += 0.01;
-          f.mesh.rotation.y += 0.014;
-        });
+        infinityRing2.rotation.z = -t * 0.28;
+        infinityRing2.rotation.y = Math.cos(t * 0.5) * 0.26 + currentX * 0.2;
+
+        particles.rotation.y = t * 0.16;
 
         renderer.render(scene, camera);
       };
 
+      setReady(true);
       animate();
 
       cleanupFns.push(() => {
         cancelAnimationFrame(rafId);
         resizeObserver?.disconnect();
+        intersectionObserver?.disconnect();
         scene.traverse((obj) => {
-          if (obj instanceof THREE.Mesh) {
+          if (obj instanceof THREE.Mesh || obj instanceof THREE.Points) {
             obj.geometry?.dispose();
-            if (Array.isArray(obj.material)) {
-              obj.material.forEach((m) => m.dispose());
+            const mat = obj.material;
+            if (Array.isArray(mat)) {
+              mat.forEach((m) => m.dispose());
             } else {
-              obj.material?.dispose();
+              mat?.dispose();
             }
           }
         });
         renderer.dispose();
-        renderer.domElement.remove();
+        if (renderer.domElement.parentNode === container) {
+          container.removeChild(renderer.domElement);
+        }
       });
     })();
 
@@ -527,30 +541,38 @@ export function TechieAvatar() {
   }, []);
 
   return (
-    <div
-      className="relative aspect-square w-full overflow-hidden rounded-[1.25rem] bg-[radial-gradient(circle_at_50%_38%,oklch(0.25_0.025_47_/_55%),oklch(0.14_0.006_285)_78%)] select-none"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onClick={() => setWaveBoostUntil(performance.now() + 2400)}
-      role="img"
-      aria-label="Interactive 3D techie avatar of Kushagra Bhargava waving hello"
-    >
-      <div ref={containerRef} className="h-full w-full cursor-pointer" />
-
-      {!ready && (
-        <div className="pointer-events-none absolute inset-0 grid place-items-center font-mono text-xs text-muted-foreground">
-          Loading 3D avatar…
-        </div>
-      )}
-
-      <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-background/75 px-3 py-1 font-mono text-[10px] tracking-[0.08em] text-foreground uppercase backdrop-blur-md">
-          <span className="size-1.5 rounded-full bg-primary" />
-          Shipping @ 3am
+    <div className="relative flex flex-col items-center">
+      <div
+        ref={containerRef}
+        onClick={() => setSixEyes((prev) => !prev)}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setSixEyes((prev) => !prev);
+          }
+        }}
+        aria-label="Interactive 3D Satoru Gojo model. Click to toggle Six Eyes."
+        className={`relative h-[300px] w-full cursor-pointer overflow-hidden rounded-2xl transition-opacity duration-500 sm:h-[340px] ${
+          ready ? "opacity-100" : "opacity-0"
+        }`}
+        style={{
+          background:
+            "radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.14), rgba(168, 85, 247, 0.08) 45%, transparent 72%)",
+        }}
+      />
+      <div className="mt-2 flex w-full items-center justify-between px-2 pb-1">
+        <span className="font-mono text-[11px] tracking-[0.06em] text-muted-foreground uppercase">
+          {sixEyes ? "Six Eyes: Active" : "Limitless: Blindfold"}
         </span>
-        <span className="rounded-full border border-hairline bg-background/75 px-2.5 py-1 font-mono text-[10px] text-muted-foreground backdrop-blur-md">
-          {hovered ? "Hey! 👋" : "Wave back 👋"}
-        </span>
+        <button
+          type="button"
+          onClick={() => setSixEyes((prev) => !prev)}
+          className="rounded-full border border-hairline bg-background/80 px-3 py-1 font-mono text-[11px] text-foreground transition-colors hover:border-primary hover:text-primary"
+        >
+          {sixEyes ? "Blindfold On" : "Unleash Six Eyes"}
+        </button>
       </div>
     </div>
   );

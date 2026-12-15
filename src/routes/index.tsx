@@ -10,13 +10,13 @@ import { SpotlightCard } from "@/components/spotlight-card";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Kushagra Bhargava — AI, ML, MLOps & Agentic Systems Engineer" },
+      { title: "Kushagra Bhargava | AI, ML, MLOps & Agentic Systems Engineer" },
       {
         name: "description",
         content:
-          "AI, ML & MLOps engineer in Bengaluru building agentic systems, semantic caching, hybrid RAG, and self-healing ML pipelines. Open to collaborations, internships, full-time roles & research.",
+          "AI, ML & MLOps engineer in Bengaluru building agentic systems, semantic caching, hybrid RAG, and self-healing ML pipelines.",
       },
-      { property: "og:title", content: "Kushagra Bhargava — AI, ML, MLOps & Agents Engineer" },
+      { property: "og:title", content: "Kushagra Bhargava | AI, ML, MLOps & Agents Engineer" },
       {
         property: "og:description",
         content:
@@ -88,60 +88,60 @@ type Project = {
 
 const PROJECTS: Project[] = [
   {
+    category: "MLOps · Monitoring & Retraining",
+    title: "SentinelML: ML Monitoring & Auto-Retraining",
+    metric: "0.921 ROC-AUC · false alarms 44% -> 6.5% · ~50 req/s (298ms p95)",
+    description:
+      "Self-healing FastAPI, Airflow, and MLflow stack with PostgreSQL prediction logging, 11 Grafana alerts, and Bonferroni-corrected KS/PSI drift detection.",
+    stack: ["Airflow", "MLflow", "FastAPI", "Prometheus", "Grafana", "Docker"],
+    github: "https://github.com/Kushagra651/SentinelML",
+  },
+  {
+    category: "Deep Learning · Neural Retrieval",
+    title: "RecTower: Two-Tower Retrieval Recommender",
+    metric: "2.2x NDCG@10 lift (0.016 -> 0.0347) · 3.3ms retrieval p99 · 24 tests",
+    description:
+      "PyTorch two-tower retriever on MovieLens-1M with logQ popularity correction, full-catalog ranking (3,533 items), and FAISS + FastAPI serving.",
+    stack: ["PyTorch", "FAISS", "InfoNCE", "FastAPI", "Docker", "pytest"],
+    github:
+      "https://github.com/Kushagra651/Two-Tower-Recommendation-System-for-Personalized-Retrieval",
+  },
+  {
+    category: "LLM · Hybrid RAG · Financial Docs",
+    title: "FintelRAG: Financial Document Intelligence",
+    metric: "Faithfulness 0.48 -> 0.89 (+84%) · context precision 1.00 · <1s cold start",
+    description:
+      "Hybrid BM25 + dense retrieval over 4,737 SEC 10-K chunks in Qdrant with RRF, LLM reranking, regex pre-routing, and strict citation contracts.",
+    stack: ["Qdrant", "BM25", "RRF", "Groq", "Ollama", "DeepEval"],
+    github: "https://github.com/Kushagra651/FintelRAG",
+  },
+  {
     category: "AI Agents · LangGraph · MCP",
     title: "EvalGate: Multi-Agent ML & RAG Auditor",
-    metric: "1.00 F1 Critic gate · 9.79ms static scan · 100% hallucination catch rate",
+    metric: "1.00 F1 Critic gate · 9.79ms static scan · 4/4 hallucination catch",
     description:
-      "Stateful 5-node LangGraph pipeline (profiler, static AST auditor, LLM reviewer, critic verifier, test synthesizer) with a conditional retry loop feeding exact grounding failures back to Gemini 2.5 Flash and Groq Llama 3.3 70B. Deterministic Python AST & secret scanner paired with a Critic verification gate, exposed as a FastMCP server and Next.js + FastAPI app evaluated across 5 OSS AI repos (deepeval, langgraph, mlflow, smolagents, dspy).",
-    stack: ["LangGraph", "MCP", "FastAPI", "Next.js", "Python AST", "Gemini 2.5", "Groq"],
+      "5-node LangGraph auditor combining deterministic Python AST/secret scanning with a Critic verification gate, exposed via FastMCP, FastAPI, and Next.js.",
+    stack: ["LangGraph", "MCP", "FastAPI", "Next.js", "Python AST"],
     github: "https://github.com/Kushagra651/EvalGate",
     demo: "https://eval-gate-eight.vercel.app",
   },
   {
     category: "LLM Infra · Semantic Caching",
     title: "SemCache: Semantic Cache & LLM Router",
-    metric: "56% p50 latency cut · 68.0 req/s · 7.48ms cache hit p50 · 0.00% errors",
+    metric: "56% p50 latency cut · 68.0 req/s · 7.48ms hit p50 · 0.00% errors",
     description:
-      "LLM inference gateway combining an L2-normalized NumPy semantic cache (SQLite WAL persistence, TTL/LRU eviction, write-behind hit batching), a heuristic complexity router (8B vs. 70B tiers), and per-provider Circuit Breakers. Added a <0.1ms numeric/entity mismatch guard on in-process ONNX (bge-small-en-v1.5) embeddings, cutting false-hit rate from 14.1% to 8.6% across 1,000 QQP pairs.",
-    stack: ["FastAPI", "ONNX", "NumPy", "SQLite WAL", "Next.js", "Circuit Breakers"],
+      "FastAPI LLM gateway with ONNX embeddings, NumPy/SQLite WAL semantic cache, numeric/entity mismatch guard, complexity router, and circuit breakers.",
+    stack: ["FastAPI", "ONNX", "NumPy", "SQLite WAL", "Next.js"],
     github: "https://github.com/Kushagra651/SemCache",
     demo: "https://semcache-umber.vercel.app",
   },
   {
-    category: "MLOps · Monitoring & Retraining",
-    title: "SentinelML: ML Monitoring & Auto-Retraining",
-    metric: "0.921 ROC-AUC · false alarms 44% → 6.5% · ~50 req/s (298ms p95)",
-    description:
-      "End-to-end monitoring and auto-retraining stack on UCI Adult Income: FastAPI serving with model hot-reload, PostgreSQL prediction logging, 3 Airflow DAGs (6h drift check, cooldown-gated retrain trigger, train-evaluate-register), and 11 Grafana alert rules. Applied Bonferroni correction + PSI gate to cut false drift alarms from 44% to 6.5% while catching severe covariate drift.",
-    stack: ["Airflow", "MLflow", "FastAPI", "Prometheus", "Grafana", "Docker", "PostgreSQL"],
-    github: "https://github.com/Kushagra651/SentinelML",
-  },
-  {
-    category: "LLM · Hybrid RAG · Financial Docs",
-    title: "FintelRAG: Financial Document Intelligence",
-    metric: "Faithfulness 0.48 → 0.89 (+84%) · context precision 1.00 · <1s cold start",
-    description:
-      "Privacy-first hybrid retrieval over 4,737 section-aware chunks from 5 SEC 10-K filings, fusing vocabulary-level BM25 sparse vectors (30.8K tokens) and 768-dim nomic-embed-text vectors in Qdrant via RRF (k=60) and LLM reranking. Cut cold-start latency from 200s+ to under 1s and bypassed LLM query decomposition for ~70% of single-company queries via regex pre-routing.",
-    stack: ["Qdrant", "BM25", "RRF", "Groq", "Ollama", "DeepEval"],
-    github: "https://github.com/Kushagra651/FintelRAG",
-  },
-  {
-    category: "Deep Learning · Neural Retrieval",
-    title: "RecTower: Two-Tower Retrieval Recommender",
-    metric: "2.2x NDCG@10 lift (0.016 → 0.0347) · 3.3ms retrieval p99 · 24 pytest tests",
-    description:
-      "PyTorch two-tower retriever with in-batch InfoNCE on MovieLens-1M (575K interactions, per-user leave-one-out). Diagnosed popularity bias and added logQ correction, beating tuned BPR-MF (0.0315) and ItemKNN (0.0308) on full-catalog ranking over 3,533 items. Served via FAISS IndexFlatIP and containerized FastAPI/Docker with seen-item filtering.",
-    stack: ["PyTorch", "FAISS", "InfoNCE", "FastAPI", "Docker", "pytest"],
-    github:
-      "https://github.com/Kushagra651/Two-Tower-Recommendation-System-for-Personalized-Retrieval",
-  },
-  {
     category: "AI Agents · Workflow Automation",
     title: "TogetherFund VC Agents: DD & Portfolio Monitor",
-    metric: "Zero-framework 5-step ReAct loops · structured investment memos · autonomous alerts",
+    metric: "Zero-framework ReAct loops · structured memos · weekly distress alerts",
     description:
-      "Two hand-written, zero-framework AI agents built for VC workflow automation: a Due Diligence Research Agent that turns a company name and founder profile into a structured investment memo, and a Portfolio Health Monitor running unattended weekly red/yellow/green distress checks.",
-    stack: ["Python", "Agent Loops", "Tool Calling", "Structured Outputs", "Streamlit"],
+      "Two custom zero-framework Python agents for VC due diligence memo generation and automated weekly portfolio health monitoring.",
+    stack: ["Python", "Agent Loops", "Tool Calling", "Structured Outputs"],
     github: "https://github.com/Kushagra651/TogetherFund-VC-Agents",
   },
   {
@@ -149,8 +149,8 @@ const PROJECTS: Project[] = [
     title: "LexRA: Legal Document Fine-Tuning",
     metric: "52.8% perplexity reduction · 22K+ legal docs · live HuggingFace demo",
     description:
-      "TinyLlama fine-tuned via QLoRA on 22K+ legal documents with 4-bit quantization and PEFT adapters, deployed as an interactive inference demo on HuggingFace Spaces.",
-    stack: ["TinyLlama", "QLoRA", "PEFT", "HuggingFace", "4-bit Quantization"],
+      "TinyLlama fine-tuned with 4-bit QLoRA and PEFT adapters on 22K+ legal documents, deployed on HuggingFace Spaces.",
+    stack: ["TinyLlama", "QLoRA", "PEFT", "HuggingFace"],
     github: "https://github.com/Kushagra651/LexRA",
     demo: "https://huggingface.co/spaces/aapnakaamkar/LexRA",
   },
@@ -160,29 +160,25 @@ const ARTICLES = [
   {
     date: "MLOps · Nov 2026",
     title: "Caching-one-O-one",
-    excerpt: "What I learned about Caching and Redis for MLOps.",
-    note: "Designing low-latency inference caches, TTL/LRU eviction, and keeping semantic/exact caches reliable in production.",
+    excerpt: "Designing low-latency inference caches, TTL/LRU eviction, and reliable semantic caching.",
     href: "https://kushagrabhargava.substack.com/p/caching-one-o-one",
   },
   {
     date: "AI Safety · Jul 2026",
-    title: "ChatGPT — Give Me the Aadhar Details of Narendra Modi",
-    excerpt: "Your LLM is one bad prompt away from disaster.",
-    note: "Guardrails are the silent bouncers of the AI world — invisible when they work, catastrophic when they don't.",
+    title: "ChatGPT: Give Me the Aadhar Details of Narendra Modi",
+    excerpt: "Why LLM guardrails are invisible when they work and catastrophic when they fail.",
     href: "https://kushagrabhargava.substack.com/p/chatgpt-give-me-the-aadhar-details",
   },
   {
     date: "Agentic Workflows · Apr 2026",
     title: "You’re Not Bad at AI. You’re Bad at Asking. Here’s How to Fix That.",
     excerpt: "Structured context, constraints, and eval-driven prompting over ad-hoc chat.",
-    note: "Practical mental models for getting deterministic, verifiable outputs out of modern LLMs and agents.",
     href: "https://kushagrabhargava.substack.com/p/youre-not-bad-at-ai-youre-bad-at",
   },
   {
     date: "RAG & Grounding · Apr 2026",
-    title: "Your AI Is Lying to You — Here’s the Fix Nobody Talks About",
-    excerpt: "RAG is not a buzzword — retrieval quality is an engineering problem.",
-    note: "Why chunking, hybrid retrieval, and strict citation-grounded contracts matter more than prompt tweaks.",
+    title: "Your AI Is Lying to You: Here’s the Fix Nobody Talks About",
+    excerpt: "Why chunking, hybrid retrieval, and citation contracts beat prompt tweaks.",
     href: "https://kushagrabhargava.substack.com/p/your-ai-is-lying-to-you-heres-the",
   },
 ];
@@ -312,18 +308,17 @@ function Index() {
               </h1>
 
               <p
-                className="kb-rise mt-7 max-w-[26ch] text-[20px] leading-snug font-semibold text-foreground sm:max-w-[34ch] sm:text-[26px]"
+                className="kb-rise mt-7 max-w-[30ch] text-[20px] leading-snug font-semibold text-foreground sm:max-w-[38ch] sm:text-[25px]"
                 style={{ animationDelay: "300ms" }}
               >
-                AI, ML &amp; MLOps Engineer — shipping agentic systems that run at 3am without me.
+                AI, ML &amp; MLOps Engineer shipping reliable systems from retrieval to production.
               </p>
 
               <p
-                className="kb-rise mt-5 max-w-[54ch] text-[16px] text-body-text sm:text-[17px]"
+                className="kb-rise mt-4 max-w-[50ch] text-[15.5px] text-body-text sm:text-[16.5px]"
                 style={{ animationDelay: "360ms" }}
               >
-                I build production AI agents, semantic caching gateways, hybrid RAG, and
-                self-healing MLOps pipelines — bridging research rigor with reliable systems.
+                Building production ML pipelines, neural retrieval, hybrid RAG, and agentic tooling in Bengaluru.
               </p>
 
               <div
@@ -382,20 +377,9 @@ function Index() {
               </div>
             </div>
 
-            <div className="kb-fade relative mx-auto w-full max-w-[320px] lg:max-w-none" style={{ animationDelay: "260ms" }}>
+            <div className="kb-fade relative mx-auto w-full max-w-[360px] lg:max-w-none" style={{ animationDelay: "260ms" }}>
               <div className="relative rounded-3xl border border-hairline bg-card p-2 shadow-tile-hover">
                 <TechieAvatar />
-              </div>
-              <div className="mt-4 grid grid-cols-2 gap-3">
-                {STATS.slice(0, 2).map((s) => (
-                  <div
-                    key={s.label}
-                    className="rounded-2xl border border-hairline bg-card px-4 py-3"
-                  >
-                    <p className="font-mono text-[18px] font-medium text-primary">{s.value}</p>
-                    <p className="mt-1 text-[11px] text-muted-foreground">{s.label}</p>
-                  </div>
-                ))}
               </div>
             </div>
           </div>
@@ -535,7 +519,6 @@ function Index() {
                         {a.title}
                       </h3>
                       <p className="mt-2 text-[15px] text-body-text">{a.excerpt}</p>
-                      <p className="mt-1 text-[14px] text-muted-foreground">{a.note}</p>
                     </div>
                     <ArrowUpRight
                       className="size-5 shrink-0 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:text-primary"
@@ -563,17 +546,10 @@ function Index() {
               <Reveal>
                 <div>
                   <p className="text-[17px] text-body-text sm:text-[18px]">
-                    I&apos;m an Information Science &amp; Engineering undergraduate at Dayananda
-                    Sagar College of Engineering, Bengaluru (CGPA 8.58, 2023–2027), focused on
-                    applied AI, MLOps, and multi-agent systems. During my ML Engineer internship at
-                    Fitin (Jan–Mar 2026), I lifted customer churn ROC-AUC from 0.73 to 0.91 and
-                    automated batch scoring with Airflow, Docker Compose, and GitHub Actions.
-                  </p>
-                  <p className="mt-4 text-[17px] text-body-text sm:text-[18px]">
-                    Outside shipping production pipelines, I contribute to open-source ML libraries
-                    (pgmpy, skpro, Giskard AI) and write technical deep-dives on Substack. I&apos;m
-                    actively open to engineering collaborations, AI/ML/MLOps internships, full-time
-                    roles, and applied research.
+                    I&apos;m an Information Science &amp; Engineering undergraduate at DSCE Bengaluru
+                    (CGPA 8.58, 2023-2027) focused on applied ML, MLOps, and retrieval systems. At
+                    Fitin (Jan-Mar 2026), I lifted churn ROC-AUC from 0.73 to 0.91 and automated
+                    batch scoring with Airflow, Docker Compose, and GitHub Actions.
                   </p>
                   <div className="mt-8 flex flex-wrap gap-3">
                     <a
@@ -612,9 +588,9 @@ function Index() {
                     {
                       label: "Open Source",
                       lines: [
-                        "pgmpy — GeneralizedStructureScore (PR #3489, In Review)",
-                        "skpro — Histogram docstring & doctest CI (PR #1101, Merged)",
-                        "Giskard AI — Bias LLM Judge (PR #2440)",
+                        "pgmpy: GeneralizedStructureScore (PR #3489, In Review)",
+                        "skpro: Histogram docstring & doctest CI (PR #1101, Merged)",
+                        "Giskard AI: Bias LLM Judge (PR #2440)",
                       ],
                     },
                     {
@@ -656,9 +632,9 @@ function Index() {
               <h2 className="display-1 relative mx-auto mt-6 max-w-[16ch] text-balance">
                 Let&apos;s build something that ships.
               </h2>
-              <p className="relative mx-auto mt-6 max-w-[56ch] text-[17px] text-body-text">
-                Open to AI/ML/MLOps internships, full-time roles, research collaborations, and
-                building agentic systems. Send a note — I reply to every genuine message.
+              <p className="relative mx-auto mt-6 max-w-[52ch] text-[17px] text-body-text">
+                Open to AI/ML/MLOps internships, full-time roles, and research collaborations.
+                Send a note and I will reply promptly.
               </p>
 
               <div className="relative mt-10 flex flex-wrap items-center justify-center gap-3">
